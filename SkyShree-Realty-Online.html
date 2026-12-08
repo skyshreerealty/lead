@@ -5,17 +5,131 @@
 #builderEditor fieldset { margin: 0 0 16px; } #builderEditor fieldset label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; } #builderEditor input[type=checkbox] { width:auto; }
 .builder-size { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:end; }
 .builder-size label { display:block; }
-</style></head><body><main id="signInPanel" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
+:root {
+  --bg:#f4f6f2;
+  --line:#dbe4dc;
+  --surface-radius:16px;
+  --shadow:0 10px 30px #152c2210;
+}
+body { line-height:1.5; }
+.layout {
+  grid-template-columns:clamp(184px, 19vw, 240px) minmax(0, 1fr);
+  min-height:100dvh;
+}
+aside { position:sticky; top:0; align-self:start; min-height:100dvh; gap:30px; }
+nav button { min-height:44px; }
+nav button[aria-current="page"] { box-shadow:inset 3px 0 #a5d3b6; }
+main { min-width:0; margin:0 auto; }
+.workspace-header { margin-bottom:24px; align-items:flex-end; }
+.header-actions { justify-content:flex-start; }
+.panel { border-radius:var(--surface-radius); box-shadow:var(--shadow); padding:clamp(14px, 2vw, 24px); }
+.metrics { grid-template-columns:repeat(auto-fit, minmax(min(128px, 100%), 1fr)); margin-top:0; }
+.metric { align-content:space-between; }
+.filters { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
+.filters #search { grid-column:1 / -1; }
+.filters select { width:100%; }
+.filters button { justify-self:start; }
+button, .action, input:not([type=checkbox]), select { min-height:44px; }
+:where(input, select, textarea):focus-visible { outline:3px solid #70ab8b; outline-offset:2px; }
+input[type=checkbox] { accent-color:var(--green); width:18px; height:18px; }
+table { overflow-wrap:anywhere; }
+.table-wrap { max-width:100%; overscroll-behavior-inline:contain; }
+#records table { min-width:710px; }
+#records tbody tr:hover { background:#f7faf7; }
+#records td button.link { min-height:32px; }
+.compare-table table { min-width:560px; }
+.compare-table th:first-child { position:sticky; left:0; background:#f4f7f4; }
+.templates { grid-template-columns:repeat(auto-fit, minmax(min(245px, 100%), 1fr)); }
+.templates article { min-width:0; background:#fafcf9; overflow-wrap:anywhere; }
+.templates h3 { flex:1 1 130px; }
+#builderEditor .formgrid { align-items:start; }
+#builderEditor fieldset { border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+#builderEditor fieldset label { min-height:40px; }
+#builderEditor .row { justify-content:flex-start; margin-top:12px; }
+#builderEditor [data-attachment] { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.builder-size > label, .builder-size div label { display:grid; }
+#customBuilderArea { margin-top:10px; }
+dialog {
+  width:min(760px, calc(100% - 24px));
+  max-height:min(90dvh, 920px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  box-shadow:0 24px 70px #0a20194d;
+  padding:0 clamp(14px, 3vw, 26px) 18px;
+}
+.modal-header {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:white;
+  padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.modal-header h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
+#modalBody { padding:4px 0; overflow-wrap:anywhere; }
+#signInPanel { min-height:100dvh; display:grid; align-items:center; padding-block:24px; }
+#signInPanel .panel { margin:0; padding:clamp(20px, 5vw, 42px); }
+#signIn button { grid-column:1 / -1; }
+.backup-panel { margin-top:20px; }
+.backup-panel summary { cursor:pointer; font-weight:650; }
+.backup-panel .row { margin-top:12px; }
+.queue-list button { flex-wrap:wrap; overflow-wrap:anywhere; }
+@media (max-width:900px) {
+  .layout { display:block; }
+  aside { min-height:0; padding:12px clamp(12px, 3vw, 24px); gap:8px; z-index:2; }
+  aside footer { display:none; }
+  #mainContent { scroll-margin-top:108px; }
+  nav { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:3px; }
+  nav button { text-align:center; padding:6px 3px; font-size:clamp(11px, 2vw, 14px); line-height:1.2; }
+  nav button[aria-current="page"] { box-shadow:inset 0 -3px #a5d3b6; }
+  main { padding:18px clamp(12px, 3vw, 24px) 30px; }
+}
+@media (max-width:720px) {
+  #records table, #records tbody { display:block; min-width:0; }
+  #records thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  #records tbody { display:grid; gap:10px; }
+  #records tr {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:8px 10px;
+    background:#fafcf9;
+  }
+  #records td { display:block; border:0; padding:5px 4px; white-space:normal; }
+  #records td::before { content:attr(data-label); display:block; color:var(--muted); font-size:12px; font-weight:650; }
+  #records td[data-label="Client"] { order:-2; grid-column:1 / -1; }
+  #records td[data-label="Client"]::before { display:none; }
+  #records td[data-label="Compare"] { order:1; display:flex; align-items:center; gap:5px; }
+  #records td button.link { font-size:16px; }
+  .formgrid { grid-template-columns:minmax(0, 1fr); }
+}
+@media (max-width:390px) {
+  .header-actions { width:100%; gap:6px; }
+  .header-actions button { flex:1 1 auto; padding-inline:8px; }
+  .metrics { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+  .metric { min-height:84px; padding:10px; }
+  .panel .row { gap:8px; }
+  #records .badge { white-space:normal; }
+}
+</style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button></nav><footer>Online lead workspace</footer></aside>
-<main><header class="row"><div><div class="eyebrow" id="clock"></div><h1 id="title">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
-<p class="status" id="loadError" role="alert"></p><section class="panel row" aria-label="Backup"><div><strong>Synced across devices</strong><p class="muted">Use the same account on each device. Import an existing backup to bring your old leads into this workspace.</p><p id="backupStatus" role="status"></p></div><div class="row"><button id="export">Export backup</button><button id="import">Restore backup</button><input type="file" id="backup" accept=".json,application/json" hidden></div></section>
+<main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
+<p class="status" id="loadError" role="alert"></p>
 <div id="metrics" class="metrics"></div>
 <section id="queue" class="panel queue"><div class="row"><h2>Needs attention</h2><button data-view="followups">View follow-ups</button></div><div id="queueList" class="queue-list"></div></section>
 <section id="pipeline" class="panel"><div class="row"><h2 id="pipelineTitle">Lead pipeline</h2><button id="compare" disabled>Compare selected</button></div><div class="filters" id="filters"><input id="search" type="search" aria-label="Search leads" placeholder="Search name, mobile, area or budget"></div><div class="table-wrap" id="records"></div></section>
 <section id="templatePanel" class="panel" hidden><div class="row"><h2>Saved templates</h2><button id="addTemplate">+ Add template</button></div><p class="notice muted">Use {name}, {area}, {type} and {broker} to personalize messages from a lead.</p><div class="templates" id="templateList"></div></section>
 <section id="builderPanel" class="panel" hidden><div class="row"><h2>Builder projects</h2><button id="addBuilder" class="primary">+ Add project</button></div><div class="templates" id="builderList"></div></section>
+<details class="panel backup-panel" id="backupPanel">
+  <summary>Lead backups</summary>
+  <p class="muted">Export your leads and templates, or restore them from a backup.</p>
+  <div class="row"><button id="export">Export backup</button><button id="import">Restore backup</button>
+    <input type="file" id="backup" accept=".json,application/json" hidden></div>
+  <p id="backupStatus" role="status"></p>
+</details>
 </main></div>
-<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button type="button" id="close">Close</button></div><div id="modalBody"></div><p class="status" id="modalError" role="alert"></p></dialog>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row modal-header"><h2 id="modalTitle"></h2><button type="button" id="close">Close</button></div><div id="modalBody"></div><p class="status" id="modalError" role="alert"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.skyshreeSync = {
   url: "https://ppmtcnpsycvksghypqlq.supabase.co",
@@ -159,7 +273,8 @@ window.skyshreeSync = {
     $("metrics").hidden=$("queue").hidden=view!=="dashboard";
     $("pipeline").hidden=["templates","builders"].includes(view);
     $("builderPanel").hidden=view!=="builders";
-    $("add").hidden=view==="builders";
+    $("add").hidden=["templates","builders"].includes(view);
+    $("backupPanel").hidden=view!=="dashboard";
     if(view==="builders") renderBuilders();
     $("templatePanel").hidden=view!=="templates";
     for (const button of document.querySelectorAll("nav button")) button.setAttribute("aria-current",button.dataset.view===view?"page":"false");
@@ -175,7 +290,7 @@ window.skyshreeSync = {
     const search=$("search").value.trim().toLowerCase();
     const filtered=leads.filter(l=>(view!=="followups"||live(l))&&(!filterStatus||l.status===filterStatus)&&(! $("sourceFilter").value || l.source===$("sourceFilter").value)&&(! $("typeFilter").value||l.type===$("typeFilter").value)&&(!broker||l.broker===broker)&&[l.name,l.mobile,l.area,l.budget,l.requirement,l.broker].some(v=>v.toLowerCase().includes(search)));
     if(view==="followups") filtered.sort(dateOrder);
-    $("records").innerHTML=filtered.length?'<table><thead><tr><th scope="col">Compare</th><th scope="col">Client</th><th scope="col">Property</th><th scope="col">Budget</th><th scope="col">Status</th><th scope="col">Follow-up</th><th scope="col">Broker</th></tr></thead><tbody>'+filtered.map(l=>'<tr><td><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small></td><td>'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td>'+esc(l.budget||"—")+'</td><td><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td>'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
+    $("records").innerHTML=filtered.length?'<table role="table" aria-label="Leads"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Compare</th><th role="columnheader" scope="col">Client</th><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Budget</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Follow-up</th><th role="columnheader" scope="col">Broker</th></tr></thead><tbody role="rowgroup">'+filtered.map(l=>'<tr role="row"><td role="cell" data-label="Compare"><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td role="cell" data-label="Client"><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small></td><td role="cell" data-label="Property">'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td role="cell" data-label="Budget">'+esc(l.budget||"—")+'</td><td role="cell" data-label="Status"><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td role="cell" data-label="Follow-up" class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td role="cell" data-label="Broker">'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
     $("templateList").innerHTML=allTemplates().map(t=>'<article><div class="row"><h3>'+esc(t.name)+'</h3><button data-template="'+esc(t.id)+'">Edit</button></div><p class="muted">'+esc(t.body)+'</p></article>').join("");
     compareLabel();
   }
@@ -258,12 +373,19 @@ window.skyshreeSync = {
   }
   function showCompare() {
     const rows=leads.filter(l=>selected.has(l.id));
-    dialog("Compare leads",'<div class="table-wrap"><table><thead><tr><th>Field</th>'+rows.map(l=>'<th>'+esc(l.name)+'</th>').join("")+'</tr></thead><tbody>'+leadFields.slice(1).map(([key,label])=>'<tr><th scope="row">'+label+'</th>'+rows.map(l=>'<td>'+esc(key==="date"?dateText(l.date):l[key]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>');
+    dialog("Compare leads",'<div class="table-wrap compare-table" tabindex="0" role="region" aria-label="Lead comparison"><table><thead><tr><th>Field</th>'+rows.map(l=>'<th>'+esc(l.name)+'</th>').join("")+'</tr></thead><tbody>'+leadFields.slice(1).map(([key,label])=>'<tr><th scope="row">'+label+'</th>'+rows.map(l=>'<td>'+esc(key==="date"?dateText(l.date):l[key]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>');
   }
   document.addEventListener("click", e=>{
     const button=e.target.closest("button");
     if(!button) return;
-    if(button.dataset.view) { view=button.dataset.view;filterStatus="";render(); if(view==="builders") load(); }
+    if(button.dataset.view) {
+      view=button.dataset.view;
+      filterStatus="";
+      render();
+      $("title").focus();
+      $("mainContent").scrollIntoView({block:"start"});
+      if(view==="builders") load();
+    }
     if(button.dataset.stage!==undefined) { const stage=stages[Number(button.dataset.stage)];filterStatus=filterStatus===stage?"":stage;render(); }
     if(button.dataset.lead) leadForm(leads.find(l=>l.id===button.dataset.lead));
     if(button.dataset.template) templateForm(allTemplates().find(t=>t.id===button.dataset.template));
@@ -345,7 +467,7 @@ window.skyshreeSync = {
       '<label id="customBuilderArea" hidden>Area name<input name="customArea" value="' +
       esc(customLocation ? project.location : "") + '"></label></div>';
     dialog(project.id ? "Edit builder project" : "Add builder project",
-      '<form id="builderEditor"><div class="form-grid">' +
+      '<form id="builderEditor"><div class="formgrid">' +
       field("name", "Building / project name") + field("company", "Builder / company name") +
       field("salesTeam", "Sales team / contact name") + field("phone", "Contact number", "tel") +
       locationField + choices("type", "Property type", propertyTypes) +
@@ -354,7 +476,7 @@ window.skyshreeSync = {
       '</div><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
       configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
         (project.bhk?.includes(unit) ? ' checked' : '') + '> ' + unit + '</label>').join("") +
-      '</fieldset><div class="form-grid">' +
+      '</fieldset><div class="formgrid">' +
       '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
       '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
       '<p class="muted">Up to 20 MB per file. You can select multiple PDFs and photos. New files are added to this project.</p>' +
