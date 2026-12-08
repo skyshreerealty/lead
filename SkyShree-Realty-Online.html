@@ -660,7 +660,11 @@ window.skyshreeSync = {
     '<label>' + label + '<select name="' + name + '">' +
     (blank ? '<option value="">Any</option>' : "") + options(values,current) + '</select></label>';
   const formValues = form => Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
-  const unitLabel = unit => [unit.name, unit.bhk, unit.area && unit.area + " sq.ft carpet", unit.floor && "Floor " + unit.floor].filter(Boolean).join(" · ");
+  const unitAreaText = unit => {
+    if(unit.superBuiltUpArea) return unit.superBuiltUpArea + " " + (unit.areaUnit || "sq.ft") + " super built-up";
+    return unit.area ? unit.area + " sq.ft carpet" : "";
+  };
+  const unitLabel = unit => [unit.name, unit.bhk, unitAreaText(unit), unit.floor && "Floor " + unit.floor].filter(Boolean).join(" · ");
   const unitKey = (project,unit) => project.id + "/" + unit.id;
   const inventoryRows = () => builders.flatMap(project => (project.units ?? []).map(unit => ({project,unit})));
 
@@ -699,7 +703,9 @@ window.skyshreeSync = {
       inputField("name","Unit number / name",unit.name,"required maxlength=100") +
       selectField("status","Availability",unitStates,unit.status) +
       selectField("bhk","Configuration",configurations,unit.bhk,true) +
-      inputField("area","Carpet area (sq.ft)",unit.area,'type="number" min="0.01" step="any"') +
+      '<div class="builder-size wide">' +
+      inputField("superBuiltUpArea","Super built-up area",unit.superBuiltUpArea,'type="number" min="0.01" step="any"') +
+      selectField("areaUnit","Unit",sizes,unit.areaUnit || "sq.ft") + '</div>' +
       inputField("floor","Floor",unit.floor,floorOptions.length ? 'maxlength="60" list="inventoryFloorOptions"' : 'maxlength="60"') +
       (floorOptions.length ? '<datalist id="inventoryFloorOptions">' + options(floorOptions) + '</datalist>' : '') +
       inputField("price","Asking price (₹)",unit.price,'type="number" min="1" step="1"') +
@@ -711,7 +717,7 @@ window.skyshreeSync = {
     const form=$("featureForm");
     bindFeatureForm(form,async values=>{
       if(!values.name) throw new Error("Enter a unit name.");
-      const next={...values,id:unit.id ?? crypto.randomUUID()};
+      const next={...unit,...values,areaUnit:values.superBuiltUpArea ? values.areaUnit : "",id:unit.id ?? crypto.randomUUID()};
       const owner=account;
       const saved=await api("builders",{...project,units:[...(project.units ?? []).filter(item=>item.id!==next.id),next]});
       if(account!==owner) return;
