@@ -3,6 +3,8 @@
 <style>
 :root{color-scheme:light;--nav:#142a23;--ink:#142921;--muted:#50645b;--line:#dce6de;--bg:#f2f6f1;--green:#1b5e44;--mint:#d7eddf;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{border-radius:8px}button,.action{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;font-weight:650;text-decoration:none}button:hover,.action:hover{background:#e9f3eb}button:disabled{opacity:.5;cursor:default}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#124631}button:focus-visible,a:focus-visible{outline:3px solid #70ab8b;outline-offset:3px}.layout{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}aside{background:var(--nav);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:40px}.brand{display:flex;gap:12px;align-items:center;font-weight:750}.mark{display:grid;place-items:center;background:#dbede0;color:#194a35;width:41px;height:41px;border-radius:11px;flex:none}.brand small,aside footer{color:#c8dbd0;font-weight:450;display:block;font-size:14px}nav{display:grid;gap:6px}nav button{text-align:left;color:#e3eee7;background:transparent;border-color:transparent}nav button:hover,nav button[aria-current="page"]{background:#28493b;color:white}aside footer{margin-top:auto;padding:0 8px}main{width:100%;max-width:1580px;padding:32px clamp(18px,3vw,46px) 52px;margin:auto;align-self:start}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#48725e}h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-.05em;margin:4px 0 8px}h2{font-size:22px;letter-spacing:-.025em}h3{font-size:17px}.muted,small{color:var(--muted)}small{font-size:13px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 18px}.metric{padding:16px;text-align:left;min-height:100px;display:grid;gap:10px;border-radius:12px}.metric span{font-size:14px}.metric strong{font:500 34px Georgia,serif}.metric[aria-pressed=true]{background:var(--mint);border-color:#92c4a6}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin:0 0 18px}.queue{background:#e6f1e8}.queue-list{display:grid;gap:8px;margin-top:12px}.queue-list button{text-align:left;display:flex;justify-content:space-between;gap:12px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filters input{flex:1 1 220px}.filters select{flex:0 1 auto;max-width:100%}input,select,textarea{padding:9px 11px;border:1px solid #bfcfc4;background:white;color:var(--ink);min-width:0;width:100%}select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23445c50' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);background:#f4f7f4;white-space:nowrap}td small{display:block;margin-top:4px}td input[type=checkbox]{width:auto}td button.link{padding:0;border:0;background:none;color:var(--green);text-align:left}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e6eef9;color:#274167;font-weight:650;white-space:nowrap}.s1{background:#f6ead3;color:#6e4a15}.s2{background:#ede6fa;color:#53377c}.s3{background:#ddf0e4;color:#235840}.s4,.overdue{background:#f8e6e3;color:#822f28}.empty{padding:24px 0;color:var(--muted)}.status{margin:12px 0;color:#822f28}.status:empty{display:none}dialog{width:min(720px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink)}dialog::backdrop{background:#0c2019aa}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-size:14px;font-weight:650}textarea{resize:vertical;min-height:78px}.templates{display:grid;gap:12px;margin-top:15px}.templates article{border:1px solid var(--line);padding:14px;border-radius:10px}.templates p{margin:8px 0;white-space:pre-wrap}.hidden,[hidden]{display:none!important}.attention{font-weight:700;color:#822f28}.notice{margin:12px 0}.linkbar{margin-top:16px}.nowrap{white-space:nowrap}@media(max-width:980px){.metrics{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.layout{grid-template-columns:185px minmax(0,1fr)}}@media(max-width:690px){.layout{display:block}aside{padding:14px;gap:11px}nav{display:flex;flex-wrap:wrap}aside footer{display:none}main{padding-top:21px}.formgrid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}}
 #builderEditor fieldset { margin: 0 0 16px; } #builderEditor fieldset label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; } #builderEditor input[type=checkbox] { width:auto; }
+.builder-size { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:end; }
+.builder-size label { display:block; }
 </style></head><body><main id="signInPanel" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button></nav><footer>Online lead workspace</footer></aside>
 <main><header class="row"><div><div class="eyebrow" id="clock"></div><h1 id="title">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
@@ -59,7 +61,7 @@ window.skyshreeSync = {
         lastId = rows.at(-1).id;
       }
     }
-    if(!data.name?.trim()) throw new Error("Enter a name.");
+    if(kind !== "builders" && !data.name?.trim()) throw new Error("Enter a name.");
     if(kind === "leads" && !/^(?:[6-9]\d{9}|\+[1-9]\d{7,14})$/.test(data.mobile)) throw new Error("Enter a 10-digit Indian mobile number or use + and the country code.");
     if(kind === "templates" && !data.body?.trim()) throw new Error("Enter a message.");
     const {id = crypto.randomUUID(),updated,...payload} = data;
@@ -186,10 +188,11 @@ window.skyshreeSync = {
     $("modalError").textContent="";
     if(!$("modal").open) $("modal").showModal();
   }
+  const ahmedabadAreas = ["Thaltej","Bodakdev","Sindhu Bhavan Road","SG Highway","Prahlad Nagar","Satellite","South Bopal","Shela","Shilaj","Gota","Science City","Navrangpura","Ambli","Bopal"];
   function leadForm(lead={}) {
     const states={status:stages,source:sources,type:types};
     const placeholders={budget:"e.g. ₹75 lakh–₹1 crore",area:"e.g. Thaltej, Bodakdev, SG Highway",mobile:"e.g. +91 98765 43210",requirement:"e.g. Buy a 3 BHK with covered parking"};
-    const areas='<datalist id="areas">'+["Thaltej","Bodakdev","Sindhu Bhavan Road","SG Highway","Prahlad Nagar","Satellite","South Bopal","Shela","Shilaj","Gota","Science City","Navrangpura","Ambli","Bopal"].map(a=>'<option value="'+a+'"></option>').join("")+'</datalist>';
+    const areas='<datalist id="areas">'+ahmedabadAreas.map(a=>'<option value="'+a+'"></option>').join("")+'</datalist>';
     const fields=leadFields.map(([key,label])=>{
       const value=lead[key]||"";
       const list=states[key];
@@ -315,47 +318,65 @@ window.skyshreeSync = {
 
   function renderBuilders() {
     $("builderList").innerHTML = builders.length ? builders.map(project => {
-      const details = [project.type, project.bhk?.join(", "), project.size + " " + project.unit, project.location];
-      return '<article><div class="row"><h3>' + esc(project.name) +
+      const details = [project.type, project.bhk?.join(", "), [project.size, project.unit].filter(Boolean).join(" "), project.location];
+      return '<article><div class="row"><h3>' + esc(project.name || project.company || "Untitled project") +
         '</h3><button data-builder="' + esc(project.id) + '">View / edit</button></div><p>' +
         esc(project.company) + '</p><p class="muted">' + esc(details.filter(Boolean).join(" · ")) +
-        '</p><p>' + esc(project.salesTeam) + ' · <a href="tel:' + esc(project.phone) + '">' +
-        esc(project.phone) + '</a></p></article>';
+        '</p><p>' + esc(project.salesTeam || '') + (project.salesTeam && project.phone ? ' · ' : '') +
+        (project.phone ? '<a href="tel:' + esc(project.phone) + '">' + esc(project.phone) + '</a>' : '') + '</p></article>';
     }).join("") : '<p class="empty">No builder projects yet.</p>';
   }
 
   function builderForm(project = {}) {
-    const brochure = project.brochure ? [project.brochure] : [];
+    const brochures = project.brochures ?? (project.brochure ? [project.brochure] : []);
     const photos = project.photos ?? [];
-    const attachments = [...brochure, ...photos];
+    const attachments = [...brochures, ...photos];
     const field = (name, label, type = "text") =>
       '<label>' + label + '<input name="' + name + '" type="' + type +
-      '" value="' + esc(project[name] ?? "") + '" required' +
+      '" value="' + esc(project[name] ?? "") + '"' +
       (type === "number" ? ' min="0.01" step="any"' : "") + '></label>';
     const choices = (name, label, values) =>
-      '<label>' + label + '<select name="' + name + '" required><option value="">Select</option>' +
+      '<label>' + label + '<select name="' + name + '"><option value="">Select</option>' +
       options(values, project[name]) + '</select></label>';
+    const customLocation = Boolean(project.location && !ahmedabadAreas.includes(project.location));
+    const locationField = '<div><label>Location<select name="areaChoice"><option value="">Select area</option>' +
+      options(ahmedabadAreas, project.location) + '<option value="__other"' +
+      (customLocation ? ' selected' : '') + '>Other area</option></select></label>' +
+      '<label id="customBuilderArea" hidden>Area name<input name="customArea" value="' +
+      esc(customLocation ? project.location : "") + '"></label></div>';
     dialog(project.id ? "Edit builder project" : "Add builder project",
       '<form id="builderEditor"><div class="form-grid">' +
       field("name", "Building / project name") + field("company", "Builder / company name") +
       field("salesTeam", "Sales team / contact name") + field("phone", "Contact number", "tel") +
-      field("location", "Location") + choices("type", "Property type", propertyTypes) +
-      field("size", "Property size", "number") + choices("unit", "Size unit", sizes) +
+      locationField + choices("type", "Property type", propertyTypes) +
+      '<div class="builder-size">' + field("size", "Property size", "number") +
+      '<div id="builderSizeUnit" hidden>' + choices("unit", "Unit", sizes) + '</div></div>' +
       '</div><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
       configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
         (project.bhk?.includes(unit) ? ' checked' : '') + '> ' + unit + '</label>').join("") +
       '</fieldset><div class="form-grid">' +
-      '<label>Brochure PDF<input name="brochure" type="file" accept="application/pdf,.pdf"></label>' +
+      '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
       '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
-      '<p class="muted">Up to 20 MB per file. A new brochure replaces the current one. New photos are added to this project.</p>' +
+      '<p class="muted">Up to 20 MB per file. You can select multiple PDFs and photos. New files are added to this project.</p>' +
       (attachments.length ? '<p>Saved files</p><div class="row">' + attachments.map((file, index) =>
         '<button type="button" data-attachment="' + index + '">' + esc(file.name) + '</button>').join("") + '</div>' : '') +
       '<div class="row"><button class="primary" type="submit">Save project</button></div></form>');
     const form = $("builderEditor");
+    const area = form.elements.areaChoice;
+    const refreshArea = () => { $("customBuilderArea").hidden = area.value !== "__other"; };
+    refreshArea();
+    area.onchange = refreshArea;
     const type = form.elements.type;
     const refreshBhk = () => { $("builderBhk").hidden = type.value !== "Residential"; };
     refreshBhk();
     type.onchange = refreshBhk;
+    const size = form.elements.size;
+    const refreshSizeUnit = () => {
+      $("builderSizeUnit").hidden = !size.value && !form.elements.unit.value;
+    };
+    refreshSizeUnit();
+    size.oninput = refreshSizeUnit;
+    form.elements.unit.onchange = refreshSizeUnit;
     form.querySelectorAll("[data-attachment]").forEach(button => {
       button.onclick = async () => {
         button.disabled = true;
@@ -381,36 +402,38 @@ window.skyshreeSync = {
       const submit = form.querySelector('[type="submit"]');
       const values = new FormData(form);
       const id = project.id ?? crypto.randomUUID();
-      const pdf = form.elements.brochure.files[0];
+      const pdfs = [...form.elements.brochures.files];
       const images = [...form.elements.photos.files];
-      const uploads = [...(pdf ? [pdf] : []), ...images];
+      const uploads = [...pdfs, ...images];
       const bhk = type.value === "Residential" ? values.getAll("bhk") : [];
       const phone = values.get("phone").trim().replace(/[\s()-]/g, "");
-      const details = Object.fromEntries(["name", "company", "salesTeam", "location", "type", "size", "unit"]
+      const details = Object.fromEntries(["name", "company", "salesTeam", "type", "size", "unit"]
         .map(key => [key, values.get(key).trim()]));
       $("modalError").textContent = "";
       submit.disabled = true;
+      details.location = area.value === "__other" ? values.get("customArea").trim() : area.value;
       submit.textContent = "Saving…";
       const uploaded = [];
       let savingRecord = false;
       try {
-        if(!Object.values(details).every(Boolean)) throw new Error("Fill in all project details.");
-        if(!/^\+?\d{7,15}$/.test(phone)) throw new Error("Enter a valid sales contact number.");
-        if(type.value === "Residential" && !bhk.length) throw new Error("Select at least one residential configuration.");
-        if(pdf && pdf.type !== "application/pdf") throw new Error("Choose a PDF brochure.");
+        if(!Object.values(details).some(Boolean) && !phone && !bhk.length && !uploads.length && !attachments.length) {
+          throw new Error("Enter any project detail or attach a file.");
+        }
+        if(phone && !/^\+?\d{7,15}$/.test(phone)) throw new Error("Enter a valid sales contact number.");
+        if(pdfs.some(file => file.type !== "application/pdf" && (file.type || !/\.pdf$/i.test(file.name)))) throw new Error("Choose PDF brochures.");
         if(images.some(file => !/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type))) throw new Error("Choose JPG, PNG, WebP, GIF or AVIF photos.");
         if(uploads.some(file => !file.size || file.size > 20 * 1024 * 1024)) throw new Error("Each attachment must be between 1 byte and 20 MB.");
-        for(const file of uploads) {
+        for(const [index, file] of uploads.entries()) {
           if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
           const path = owner + "/" + id + "/" + crypto.randomUUID();
-          const {error} = await cloud.storage.from(projectBucket).upload(path, file, {contentType:file.type});
+          const {error} = await cloud.storage.from(projectBucket).upload(path, file, {contentType:index < pdfs.length ? "application/pdf" : file.type});
           if(error) throw error;
           uploaded.push({name:file.name,path});
         }
         if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
         savingRecord = true;
         const saved = await api("builders", {...details, phone, bhk, id, updated:project.updated,
-          brochure:pdf ? uploaded[0] : project.brochure ?? null, photos:[...photos, ...uploaded.slice(pdf ? 1 : 0)]});
+          brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:[...photos, ...uploaded.slice(pdfs.length)]});
         if(account !== owner) return;
         builders = [saved, ...builders.filter(item => item.id !== saved.id)];
         if($("builderEditor") === form) $("modal").close();
