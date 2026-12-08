@@ -117,10 +117,22 @@ dialog {
 .builder-floor { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; margin-bottom:10px; }
 @media (max-width:480px) { .builder-size { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:900px) { nav { grid-template-columns:repeat(4,minmax(0,1fr)); } #mainContent { scroll-margin-top:152px; } }
+.project-documents { justify-content:flex-start; margin:10px 0; }
+.header-actions .action { display:inline-flex; align-items:center; }
 </style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button><button data-view="listings">Owner listings</button><button data-view="preleased">Pre-leased</button><button data-view="brokerage">Brokerage</button></nav><footer>Online lead workspace</footer></aside>
-<main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
+<main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><a class="action" href="https://drive.google.com/drive/my-drive?authuser=skyshreerealty%40gmail.com" target="_blank" rel="noopener noreferrer">Google Drive</a><a class="action" href="https://docs.google.com/spreadsheets/?authuser=skyshreerealty%40gmail.com" target="_blank" rel="noopener noreferrer">Google Sheets</a><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
 <p class="status" id="loadError" role="alert"></p>
+<section id="workspaceDocuments" class="panel" aria-labelledby="workspaceDocumentsTitle">
+  <div class="row">
+    <h2 id="workspaceDocumentsTitle">Documents</h2>
+    <div class="row project-documents">
+      <a class="action" href="https://drive.google.com/drive/home" target="_blank" rel="noopener noreferrer">Open Google Drive</a>
+      <a class="action" href="https://docs.google.com/document/d/19IYM5ZEemO_rCe7cbf3wMosZXLhHmfn_hdnvtY4v2xI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open Google Doc</a>
+      <a class="action" href="https://docs.google.com/spreadsheets/?authuser=skyshreerealty%40gmail.com" target="_blank" rel="noopener noreferrer">Open Google Sheets</a>
+    </div>
+  </div>
+</section>
 <div id="metrics" class="metrics"></div>
 <section id="queue" class="panel queue"><div class="row"><h2>Needs attention</h2><button data-view="followups">View follow-ups</button></div><div id="queueList" class="queue-list"></div></section>
 <section class="panel queue" id="visitPanel" hidden><h2>Scheduled site visits</h2><div id="upcomingVisits" class="queue-list"></div></section>
@@ -280,7 +292,7 @@ window.skyshreeSync = {
   }
   function render() {
     $("clock").textContent = new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",month:"long",day:"numeric"});
-    $("metrics").hidden=$("queue").hidden=view!=="dashboard";
+    $("workspaceDocuments").hidden=$("metrics").hidden=$("queue").hidden=view!=="dashboard";
     $("pipeline").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
     $("builderPanel").hidden=view!=="builders";
     $("add").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
@@ -493,6 +505,26 @@ window.skyshreeSync = {
       '<button type="button" data-remove-floor>Remove</button></div>';
   }
 
+  function googleProjectUrl(value, kind) {
+    if(!value) return "";
+    try {
+      const url=new URL(value);
+      if(url.protocol!=="https:" || url.username || url.password || url.port) return "";
+      if(kind==="drive" && url.hostname!=="drive.google.com") return "";
+      if(kind==="sheet" && (url.hostname!=="docs.google.com" || !url.pathname.startsWith("/spreadsheets/"))) return "";
+      return url.href;
+    } catch { return ""; }
+  }
+
+  function projectDocumentLinks(project) {
+    const links=[["drive",project.driveUrl,"Open Drive"],["sheet",project.sheetUrl,"Open Sheet"]]
+      .map(([kind,value,label])=>{
+        const url=googleProjectUrl(value,kind);
+        return url ? '<a class="action" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>' : "";
+      }).filter(Boolean);
+    return links.length ? '<div class="row project-documents">'+links.join("")+'</div>' : "";
+  }
+
   function renderBuilders() {
     const projects=builders.filter(project=>!project.listingMode);
     $("builderList").innerHTML = projects.length ? projects.map(project => {
@@ -501,7 +533,7 @@ window.skyshreeSync = {
         '</h3><button data-builder="' + esc(project.id) + '">View / edit</button><button data-inventory="' + esc(project.id) + '">Inventory</button></div><p>' +
         esc(project.company) + '</p><p class="muted">' + esc(details.filter(Boolean).join(" · ")) +
         '</p><p>' + esc(project.salesTeam || '') + (project.salesTeam && project.phone ? ' · ' : '') +
-        (project.phone ? '<a href="tel:' + esc(project.phone) + '">' + esc(project.phone) + '</a>' : '') + '</p></article>';
+        (project.phone ? '<a href="tel:' + esc(project.phone) + '">' + esc(project.phone) + '</a>' : '') + '</p>' + projectDocumentLinks(project) + '</article>';
     }).join("") : '<p class="empty">No builder projects yet.</p>';
   }
 
@@ -532,11 +564,13 @@ window.skyshreeSync = {
         field("asking","Asking price (₹)","number") + field("monthlyRent","Monthly rent (₹)","number") +
         field("deposit","Deposit (₹)","number") + field("furnishing","Furnishing") : "") +
       locationField + choices("type", "Property type", propertyTypes) +
+      field("driveUrl", "Google Drive folder or file link", "url") +
+      field("sheetUrl", "Google Sheets link", "url") +
       '<div class="builder-size wide"><div id="builderSingleSize">' + field("size", "Property size", "number") +
       '</div><div id="builderRange" hidden>' + field("minSize", "Minimum size", "number") +
       field("maxSize", "Maximum size", "number") +
       '</div><div id="builderSizeUnit" hidden>' + choices("unit", "Unit", sizes) + '</div></div>' +
-      '</div><fieldset id="builderFloors" hidden><legend>Commercial floors</legend><div id="builderFloorRows">' +
+      '</div>' + projectDocumentLinks(project) + '<fieldset id="builderFloors" hidden><legend>Commercial floors</legend><div id="builderFloorRows">' +
       (project.floors ?? []).map(floorInput).join("") +
       '</div><button id="addBuilderFloor" type="button">+ Add floor</button></fieldset><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
       configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
@@ -615,7 +649,7 @@ window.skyshreeSync = {
       const uploads = [...pdfs, ...images];
       const bhk = type.value === "Residential" ? values.getAll("bhk") : [];
       const phone = values.get("phone").trim().replace(/[\s()-]/g, "");
-      const details = Object.fromEntries(["name", "company", "salesTeam", "type", "size", "unit"]
+      const details = Object.fromEntries(["name", "company", "salesTeam", "type", "size", "unit", "driveUrl", "sheetUrl"]
         .map(key => [key, (values.get(key) ?? "").trim()]));
       if(isListing) for(const key of ["listingMode","listingStatus","asking","monthlyRent","deposit","furnishing"]) {
         details[key]=(values.get(key) ?? "").trim();
@@ -631,6 +665,12 @@ window.skyshreeSync = {
       const uploaded = [];
       let savingRecord = false;
       try {
+        for(const [key,kind,label] of [["driveUrl","drive","Google Drive"],["sheetUrl","sheet","Google Sheets"]]) {
+          if(!details[key]) continue;
+          const url=googleProjectUrl(details[key],kind);
+          if(!url) throw new Error("Enter a valid "+label+" link.");
+          details[key]=url;
+        }
         if(isCommercial && minSize && maxSize && Number(minSize)>Number(maxSize)) {
           throw new Error("Maximum size must be at least the minimum size.");
         }
@@ -756,7 +796,7 @@ window.skyshreeSync = {
 
   function showInventory(project) {
     const units=project.units ?? [];
-    dialog(projectName(project) + " · Inventory",commercialInventoryDetails(project) + '<div class="row"><button id="newUnit" class="primary">+ Add unit</button><button id="projectBack">Back to project</button></div>' +
+    dialog(projectName(project) + " · Inventory",commercialInventoryDetails(project) + projectDocumentLinks(project) + '<div class="row"><button id="newUnit" class="primary">+ Add unit</button><button id="projectBack">Back to project</button></div>' +
       '<div id="inventoryUnits" class="templates">' + (units.length ? units.map(unit=>
         '<article><h3>' + esc(unitLabel(unit)) + '</h3><p>' + esc(unit.status) + ' · ' + esc(price(unit.price)) + '</p>' +
         (yieldRate(unit) ? '<p>Gross yield ' + yieldRate(unit) + ' · Rent ' + price(unit.rent) + '/month</p>' : '') +
@@ -1045,7 +1085,7 @@ window.skyshreeSync = {
       const unit=listingUnit(project);
       return '<article><h3>'+esc(projectName(project))+'</h3><p>'+esc([project.listingMode,unit.status,project.location].filter(Boolean).join(" · "))+
         '</p><p>'+esc(listingAsk({project,unit})+(project.deposit ? " · Deposit "+price(project.deposit) : ""))+
-        '</p><p>'+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p><button data-listing="'+esc(project.id)+'">View / edit</button></article>';
+        '</p><p>'+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p>'+projectDocumentLinks(project)+'<button data-listing="'+esc(project.id)+'">View / edit</button></article>';
     }).join("") : '<p class="empty">No owner listings yet.</p>';
   }
   $("addListing").onclick=()=>builderForm({listingMode:"Resale"});
