@@ -113,6 +113,9 @@ dialog {
   #records .badge { white-space:normal; }
 }
 @media (max-width:420px) { nav { grid-template-columns:repeat(3,minmax(0,1fr)); } #mainContent { scroll-margin-top:152px; } }
+#builderRange { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.builder-floor { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; margin-bottom:10px; }
+@media (max-width:480px) { .builder-size { grid-template-columns:minmax(0,1fr); } }
 </style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button><button data-view="preleased">Pre-leased</button></nav><footer>Online lead workspace</footer></aside>
 <main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
@@ -458,9 +461,24 @@ window.skyshreeSync = {
   const configurations = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK", "6+ BHK"];
   const projectBucket = "skyshree-project-files";
 
+  function projectSizeText(project) {
+    if(project.type==="Commercial" && (project.minSize || project.maxSize)) {
+      const {minSize,maxSize,unit}=project;
+      const range=minSize && maxSize ? minSize+"–"+maxSize : minSize ? "From "+minSize : "Up to "+maxSize;
+      return [range,unit].filter(Boolean).join(" ");
+    }
+    return [project.size,project.unit].filter(Boolean).join(" ");
+  }
+
+  function floorInput(value = "") {
+    return '<div class="builder-floor"><label>Floor<input name="commercialFloor" value="' +
+      esc(value) + '" placeholder="e.g. Ground, 1st, Basement" maxlength="60"></label>' +
+      '<button type="button" data-remove-floor>Remove</button></div>';
+  }
+
   function renderBuilders() {
     $("builderList").innerHTML = builders.length ? builders.map(project => {
-      const details = [project.type, project.bhk?.join(", "), [project.size, project.unit].filter(Boolean).join(" "), project.location];
+      const details = [project.type, project.bhk?.join(", "), projectSizeText(project), project.location, project.type==="Commercial" && project.floors?.length ? "Floors: "+project.floors.join(", ") : ""];
       return '<article><div class="row"><h3>' + esc(project.name || project.company || "Untitled project") +
         '</h3><button data-builder="' + esc(project.id) + '">View / edit</button><button data-inventory="' + esc(project.id) + '">Inventory</button></div><p>' +
         esc(project.company) + '</p><p class="muted">' + esc(details.filter(Boolean).join(" · ")) +
@@ -491,9 +509,13 @@ window.skyshreeSync = {
       field("name", "Building / project name") + field("company", "Builder / company name") +
       field("salesTeam", "Sales team / contact name") + field("phone", "Contact number", "tel") +
       locationField + choices("type", "Property type", propertyTypes) +
-      '<div class="builder-size">' + field("size", "Property size", "number") +
-      '<div id="builderSizeUnit" hidden>' + choices("unit", "Unit", sizes) + '</div></div>' +
-      '</div><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
+      '<div class="builder-size wide"><div id="builderSingleSize">' + field("size", "Property size", "number") +
+      '</div><div id="builderRange" hidden>' + field("minSize", "Minimum size", "number") +
+      field("maxSize", "Maximum size", "number") +
+      '</div><div id="builderSizeUnit" hidden>' + choices("unit", "Unit", sizes) + '</div></div>' +
+      '</div><fieldset id="builderFloors" hidden><legend>Commercial floors</legend><div id="builderFloorRows">' +
+      (project.floors ?? []).map(floorInput).join("") +
+      '</div><button id="addBuilderFloor" type="button">+ Add floor</button></fieldset><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
       configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
         (project.bhk?.includes(unit) ? ' checked' : '') + '> ' + unit + '</label>').join("") +
       '</fieldset><div class="formgrid">' +
@@ -509,16 +531,37 @@ window.skyshreeSync = {
     refreshArea();
     area.onchange = refreshArea;
     const type = form.elements.type;
-    const refreshBhk = () => { $("builderBhk").hidden = type.value !== "Residential"; };
-    refreshBhk();
-    type.onchange = refreshBhk;
-    const size = form.elements.size;
+    const {size,minSize,maxSize,unit}=form.elements;
     const refreshSizeUnit = () => {
-      $("builderSizeUnit").hidden = !size.value && !form.elements.unit.value;
+      const hasSize = type.value==="Commercial" ? minSize.value || maxSize.value || size.value : size.value;
+      $("builderSizeUnit").hidden = !hasSize && !unit.value;
     };
-    refreshSizeUnit();
-    size.oninput = refreshSizeUnit;
-    form.elements.unit.onchange = refreshSizeUnit;
+    const refreshPropertyType = () => {
+      const commercial=type.value==="Commercial";
+      $("builderBhk").hidden=type.value!=="Residential";
+      $("builderSingleSize").hidden=commercial;
+      $("builderRange").hidden=!commercial;
+      $("builderFloors").hidden=!commercial;
+      size.disabled=commercial;
+      minSize.disabled=maxSize.disabled=!commercial;
+      refreshSizeUnit();
+    };
+    if(project.type==="Commercial" && project.size && !project.minSize && !project.maxSize) {
+      minSize.value=maxSize.value=project.size;
+    }
+    type.onchange=refreshPropertyType;
+    [size,minSize,maxSize].forEach(input=>{input.oninput=refreshSizeUnit;});
+    unit.onchange=refreshSizeUnit;
+    $("addBuilderFloor").onclick=()=>{
+      const rows=$("builderFloorRows");
+      rows.insertAdjacentHTML("beforeend",floorInput());
+      rows.lastElementChild.querySelector("input").focus();
+    };
+    $("builderFloorRows").onclick=event=>{
+      const row=event.target.closest("[data-remove-floor]")?.closest(".builder-floor");
+      if(row) { row.remove(); $("addBuilderFloor").focus(); }
+    };
+    refreshPropertyType();
     form.querySelectorAll("[data-attachment]").forEach(button => {
       button.onclick = async () => {
         button.disabled = true;
@@ -550,7 +593,11 @@ window.skyshreeSync = {
       const bhk = type.value === "Residential" ? values.getAll("bhk") : [];
       const phone = values.get("phone").trim().replace(/[\s()-]/g, "");
       const details = Object.fromEntries(["name", "company", "salesTeam", "type", "size", "unit"]
-        .map(key => [key, values.get(key).trim()]));
+        .map(key => [key, (values.get(key) ?? "").trim()]));
+      const isCommercial=details.type==="Commercial";
+      const floors=isCommercial ? [...new Set(values.getAll("commercialFloor").map(floor=>floor.trim()).filter(Boolean))] : [];
+      const minSize=values.get("minSize") ?? "";
+      const maxSize=values.get("maxSize") ?? "";
       $("modalError").textContent = "";
       submit.disabled = true;
       details.location = area.value === "__other" ? values.get("customArea").trim() : area.value;
@@ -558,6 +605,9 @@ window.skyshreeSync = {
       const uploaded = [];
       let savingRecord = false;
       try {
+        if(isCommercial && minSize && maxSize && Number(minSize)>Number(maxSize)) {
+          throw new Error("Maximum size must be at least the minimum size.");
+        }
         if(!Object.values(details).some(Boolean) && !phone && !bhk.length && !uploads.length && !attachments.length) {
           throw new Error("Enter any project detail or attach a file.");
         }
@@ -574,7 +624,7 @@ window.skyshreeSync = {
         }
         if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
         savingRecord = true;
-        const saved = await api("builders", {...project, ...details, phone, bhk, id,
+        const saved = await api("builders", {...project, ...details, phone, bhk, id, minSize, maxSize, floors,
           brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:[...photos, ...uploaded.slice(pdfs.length)]});
         if(account !== owner) return;
         builders = [saved, ...builders.filter(item => item.id !== saved.id)];
@@ -632,13 +682,26 @@ window.skyshreeSync = {
     };
   }
 
+  function commercialInventoryDetails(project) {
+    if(project.type!=="Commercial") return "";
+    const size=projectSizeText(project);
+    const floors=project.floors ?? [];
+    if(!size && !floors.length) return "";
+    return '<div class="notice muted">' +
+      (size ? '<p><strong>Project size</strong> · ' + esc(size) + '</p>' : '') +
+      (floors.length ? '<p><strong>Project floors</strong> · ' + esc(floors.join(", ")) + '</p>' : '') +
+      '</div>';
+  }
+
   function unitEditor(project, unit = {}) {
-    dialog(unit.id ? "Edit unit" : "Add unit", '<form id="featureForm"><div class="formgrid">' +
+    const floorOptions=project.type==="Commercial" ? project.floors ?? [] : [];
+    dialog(unit.id ? "Edit unit" : "Add unit", commercialInventoryDetails(project) + '<form id="featureForm"><div class="formgrid">' +
       inputField("name","Unit number / name",unit.name,"required maxlength=100") +
       selectField("status","Availability",unitStates,unit.status) +
       selectField("bhk","Configuration",configurations,unit.bhk,true) +
       inputField("area","Carpet area (sq.ft)",unit.area,'type="number" min="0.01" step="any"') +
-      inputField("floor","Floor",unit.floor,"maxlength=40") +
+      inputField("floor","Floor",unit.floor,floorOptions.length ? 'maxlength="60" list="inventoryFloorOptions"' : 'maxlength="60"') +
+      (floorOptions.length ? '<datalist id="inventoryFloorOptions">' + options(floorOptions) + '</datalist>' : '') +
       inputField("price","Asking price (₹)",unit.price,'type="number" min="1" step="1"') +
       inputField("rent","Monthly rent (₹)",unit.rent,'type="number" min="1" step="1"') +
       inputField("leaseExpiry","Lease expiry",unit.leaseExpiry,'type="date"') +
@@ -659,7 +722,7 @@ window.skyshreeSync = {
 
   function showInventory(project) {
     const units=project.units ?? [];
-    dialog(projectName(project) + " · Inventory",'<div class="row"><button id="newUnit" class="primary">+ Add unit</button><button id="projectBack">Back to project</button></div>' +
+    dialog(projectName(project) + " · Inventory",commercialInventoryDetails(project) + '<div class="row"><button id="newUnit" class="primary">+ Add unit</button><button id="projectBack">Back to project</button></div>' +
       '<div id="inventoryUnits" class="templates">' + (units.length ? units.map(unit=>
         '<article><h3>' + esc(unitLabel(unit)) + '</h3><p>' + esc(unit.status) + ' · ' + esc(price(unit.price)) + '</p>' +
         (yieldRate(unit) ? '<p>Gross yield ' + yieldRate(unit) + ' · Rent ' + price(unit.rent) + '/month</p>' : '') +
