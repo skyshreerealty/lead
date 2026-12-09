@@ -123,6 +123,56 @@ dialog {
 .builder-details dt { color:var(--muted); font-size:14px; font-weight:650; }
 .builder-details dd { margin:2px 0 0; overflow-wrap:anywhere; }
 #builderPanel .filters button { align-self:end; }
+
+.builder-filters {
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  align-items:end;
+  gap:12px;
+  padding:14px;
+  border-radius:12px;
+  background:var(--bg);
+}
+.builder-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(275px,100%),1fr));
+  gap:16px;
+}
+.builder-card {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-width:0;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:#fafcf9;
+  overflow-wrap:anywhere;
+}
+.builder-card-heading { display:flex; flex-wrap:wrap; align-items:start; gap:8px; }
+.builder-card-heading h3 { flex:1 1 130px; font-size:18px; }
+.builder-card-type { padding:4px 9px; border-radius:99px; background:#e0efe6; color:#1b523b; font-size:12px; font-weight:750; }
+.builder-card-location { display:flex; flex-wrap:wrap; gap:5px 8px; align-items:baseline; }
+.builder-card-facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100px,100%),1fr)); gap:8px 12px; margin:0; }
+.builder-card-facts div { min-width:0; }
+.builder-card-facts dd { margin:2px 0 0; font-weight:650; }
+.builder-card-label,.builder-card-facts dt { font-size:12px; color:var(--muted); font-weight:700; }
+.builder-card-contact div { display:flex; flex-wrap:wrap; gap:4px 10px; }
+.builder-card-contact a { color:var(--green); text-decoration-thickness:1px; }
+.builder-card-bottom { margin-top:auto; }
+.builder-card-bottom .project-documents { gap:4px 10px; margin:0 0 8px; }
+.builder-card-bottom .project-documents .action { padding:6px 0; border:0; background:transparent; color:var(--green); text-decoration:underline; font-size:13px; }
+.builder-card-actions { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; padding-top:12px; border-top:1px solid var(--line); }
+.builder-card-actions button { padding-inline:6px; }
+@media(max-width:560px) {
+  .builder-filters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #clearBuilderFilters { grid-column:1/-1; }
+}
+@media(max-width:360px) {
+  .builder-filters { grid-template-columns:minmax(0,1fr); }
+}
+#configurationSizes { display:grid; gap:10px; margin-top:12px; }
+#builderEditor .configuration-size label { display:grid; margin:0; }
+.configuration-size { border-top:1px solid var(--line); padding-top:10px; }
 </style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button><button data-view="listings">Owner listings</button><button data-view="preleased">Pre-leased</button><button data-view="brokerage">Brokerage</button><button id="signOut" type="button">Sign out</button></nav><footer>Online lead workspace</footer></aside>
 <main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><button id="refresh" type="button">Refresh data</button><button id="add" class="primary">+ Add lead</button></div></header>
@@ -142,11 +192,11 @@ dialog {
 <section id="reminderPanel" class="panel" hidden><h2>Reminders due</h2><div id="reminderRows" class="queue-list"></div></section>
 <section id="pipeline" class="panel"><div class="row"><h2 id="pipelineTitle">Lead pipeline</h2><button id="compare" disabled>Compare selected</button></div><div class="filters" id="filters"><input id="search" type="search" aria-label="Search leads" placeholder="Search name, mobile, area or budget"></div><div class="table-wrap" id="records"></div></section>
 <section id="templatePanel" class="panel" hidden><div class="row"><h2>Saved templates</h2><button id="addTemplate">+ Add template</button></div><p class="notice muted">Use {name}, {area}, {type} and {broker} to personalize messages from a lead.</p><div class="templates" id="templateList"></div></section>
-<section id="builderPanel" class="panel" hidden><div class="row"><h2>Builder projects</h2><button id="addBuilder" class="primary">+ Add project</button></div><div class="filters" aria-label="Builder project filters">
+<section id="builderPanel" class="panel" hidden><div class="row"><h2>Builder projects</h2><button id="addBuilder" class="primary">+ Add project</button></div><div class="filters builder-filters" aria-label="Builder project filters">
   <label>Property type<select id="builderTypeFilter"></select></label>
   <label>Area<select id="builderAreaFilter"></select></label>
   <button id="clearBuilderFilters" type="button">Clear filters</button>
-</div><div class="templates" id="builderList"></div></section>
+</div><div class="builder-grid" id="builderList"></div></section>
 <section id="listingPanel" class="panel" hidden><div class="row"><h2>Resale and rental listings</h2><button id="addListing" class="primary">+ Add listing</button></div><div id="listingRows" class="templates"></div></section>
 <section id="brokeragePanel" class="panel" hidden><h2>Commission tracker</h2><div id="brokerageRows"></div></section>
 <section id="preLeasedPanel" class="panel" hidden><h2>Pre-leased inventory</h2><p class="muted">Gross rental yield uses annual rent divided by asking price, before expenses.</p><div id="preLeasedRows" class="templates"></div></section>
@@ -552,6 +602,18 @@ window.skyshreeSync = {
   const configurations = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK", "6+ BHK"];
   const projectBucket = "skyshree-project-files";
 
+  function configurationSizeText(project, configuration) {
+    const measurement=project.configurationSizes?.[configuration];
+    return measurement?.size ? [measurement.size,measurement.unit].filter(Boolean).join(" ") : "";
+  }
+
+  function projectConfigurationText(project) {
+    return (project.bhk ?? []).map(configuration=>{
+      const measurement=configurationSizeText(project,configuration);
+      return measurement ? configuration+" — "+measurement : configuration;
+    }).join("; ");
+  }
+
   function projectSizeText(project) {
     if(project.type==="Commercial" && (project.minSize || project.maxSize)) {
       const {minSize,maxSize,unit}=project;
@@ -615,21 +677,37 @@ window.skyshreeSync = {
     const visible=projects.filter(project=>
       (!typeFilter.value || project.type===typeFilter.value) &&
       (!areaFilter.value || normalize(project.location)===normalize(areaFilter.value)));
-    $("builderList").innerHTML = visible.length ? visible.map(project => {
-      const details = [project.type, project.bhk?.join(", "), projectSizeText(project), project.location, project.type==="Commercial" && project.floors?.length ? "Floors: "+project.floors.join(", ") : ""];
-      return '<article><div class="row"><h3>' + esc(project.name || project.company || "Untitled project") +
-        '</h3><button data-builder-view="' + esc(project.id) + '">View</button><button data-inventory="' + esc(project.id) + '">Inventory</button></div><p>' +
-        esc(project.company) + '</p><p class="muted">' + esc(details.filter(Boolean).join(" · ")) +
-        '</p><p>' + esc(project.salesTeam || '') + (project.salesTeam && project.phone ? ' · ' : '') +
-        (project.phone ? '<a href="tel:' + esc(project.phone) + '">' + esc(project.phone) + '</a>' : '') + '</p>' + projectDocumentLinks(project) + '</article>';
-    }).join("") : '<p class="empty">'+(projects.length ? "No builder projects match these filters." : "No builder projects yet.")+'</p>';
+    $("builderList").innerHTML = visible.length ? visible.map(builderCard).join("") : '<p class="empty">'+(projects.length ? "No builder projects match these filters." : "No builder projects yet.")+'</p>';
+  }
+
+  function builderCard(project) {
+    const id=esc(project.id);
+    const name=projectName(project);
+    const facts=[
+      ["Property size",projectSizeText(project)],
+      ["Configuration",projectConfigurationText(project)],
+      ["Floors",project.type==="Commercial" ? project.floors?.join(", ") : ""]
+    ].filter(([,value])=>value);
+    const contact=project.salesTeam || project.phone
+      ? '<div class="builder-card-contact"><span class="builder-card-label">Sales contact</span><div>'+
+        [project.salesTeam && esc(project.salesTeam),project.phone && '<a href="tel:'+esc(project.phone)+'">'+esc(project.phone)+'</a>']
+          .filter(Boolean).join("")+'</div></div>' : "";
+    return '<article class="builder-card"><div class="builder-card-heading"><h3>'+esc(name)+'</h3>'+
+      (project.type ? '<span class="builder-card-type">'+esc(project.type)+'</span>' : '')+'</div>'+
+      (project.company && project.company!==name ? '<p class="muted">'+esc(project.company)+'</p>' : '')+
+      (project.location ? '<p class="builder-card-location"><span class="builder-card-label">Area</span> '+esc(project.location)+'</p>' : '')+
+      (facts.length ? '<dl class="builder-card-facts">'+facts.map(([label,value])=>'<div><dt>'+esc(label)+
+        '</dt><dd>'+esc(value)+'</dd></div>').join("")+'</dl>' : '')+contact+
+      '<div class="builder-card-bottom">'+projectDocumentLinks(project)+
+      '<div class="builder-card-actions"><button class="primary" data-builder-view="'+id+'">View details</button>'+
+      '<button data-inventory="'+id+'">Inventory</button></div></div></article>';
   }
 
   function viewBuilder(project) {
     const details=[
       ["Company",project.company],["Sales contact",project.salesTeam],["Contact number",project.phone],
       ["Location",project.location],["Property type",project.type],["Property size",projectSizeText(project)],
-      ["Configurations",project.bhk?.join(", ")],["Floors",project.floors?.join(", ")]
+      ["Configurations",projectConfigurationText(project)],["Floors",project.floors?.join(", ")]
     ].filter(([,value])=>value);
     const files=[...(project.brochures ?? (project.brochure ? [project.brochure] : [])),...(project.photos ?? [])];
     dialog(projectName(project), (details.length ? '<dl class="formgrid builder-details">'+details.map(([label,value])=>
@@ -695,6 +773,13 @@ window.skyshreeSync = {
       '</div><button id="addBuilderFloor" type="button">+ Add floor</button></fieldset><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
       configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
         (project.bhk?.includes(unit) ? ' checked' : '') + '> ' + unit + '</label>').join("") +
+      (!isListing ? '<div id="configurationSizes" hidden>'+configurations.map((configuration,index)=>{
+        const measurement=project.configurationSizes?.[configuration] ?? {};
+        return '<div class="builder-size configuration-size" data-configuration-size="'+index+'" hidden>'+
+          '<label>'+esc(configuration)+' size<input name="configurationSize'+index+'" type="number" min="0.01" step="any" value="'+esc(measurement.size ?? "")+'"></label>'+
+          '<label>Unit<select name="configurationUnit'+index+'"><option value="">Select unit</option>'+
+          options(sizes,measurement.unit)+'</select></label></div>';
+      }).join("")+'</div>' : '')+
       '</fieldset><div class="formgrid">' +
       '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
       '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
@@ -713,6 +798,19 @@ window.skyshreeSync = {
       const hasSize = type.value==="Commercial" && !isListing ? minSize.value || maxSize.value || size.value : size.value;
       $("builderSizeUnit").hidden = !hasSize && !unit.value;
     };
+    const configurationRows=[...form.querySelectorAll("[data-configuration-size]")];
+    const configurationChecks=[...form.querySelectorAll('input[name="bhk"]')];
+    const refreshConfigurationSizes=()=>{
+      const residential=type.value==="Residential";
+      configurationRows.forEach((row,index)=>{
+        const enabled=residential && configurationChecks[index].checked;
+        row.hidden=!enabled;
+        row.querySelectorAll("input,select").forEach(control=>{control.disabled=!enabled;});
+      });
+      const section=$("configurationSizes");
+      if(section) section.hidden=configurationRows.every(row=>row.hidden);
+    };
+    configurationChecks.forEach(check=>{check.onchange=refreshConfigurationSizes;});
     const refreshPropertyType = () => {
       const commercial=type.value==="Commercial" && !isListing;
       $("builderBhk").hidden=type.value!=="Residential";
@@ -722,6 +820,7 @@ window.skyshreeSync = {
       size.disabled=commercial;
       minSize.disabled=maxSize.disabled=!commercial;
       refreshSizeUnit();
+      refreshConfigurationSizes();
     };
     if(project.type==="Commercial" && project.size && !project.minSize && !project.maxSize) {
       minSize.value=maxSize.value=project.size;
@@ -774,7 +873,13 @@ window.skyshreeSync = {
       if(isListing) for(const key of ["listingMode","listingStatus","asking","monthlyRent","deposit","furnishing"]) {
         details[key]=(values.get(key) ?? "").trim();
       }
-      if(!isListing) details.mapsUrl=(values.get("mapsUrl") ?? "").trim();
+      if(!isListing) {
+        details.mapsUrl=(values.get("mapsUrl") ?? "").trim();
+        details.configurationSizes=Object.fromEntries(configurations.flatMap((configuration,index)=>{
+          const size=values.get("configurationSize"+index);
+          return size ? [[configuration,{size,unit:values.get("configurationUnit"+index) || ""}]] : [];
+        }));
+      }
       const isCommercial=details.type==="Commercial";
       const floors=isCommercial ? [...new Set(values.getAll("commercialFloor").map(floor=>floor.trim()).filter(Boolean))] : [];
       const minSize=values.get("minSize") ?? "";
@@ -800,7 +905,7 @@ window.skyshreeSync = {
         if(isCommercial && minSize && maxSize && Number(minSize)>Number(maxSize)) {
           throw new Error("Maximum size must be at least the minimum size.");
         }
-        if(!Object.values(details).some(Boolean) && !phone && !bhk.length && !uploads.length && !attachments.length) {
+        if(!Object.entries(details).some(([key,value])=>key!=="configurationSizes" && Boolean(value)) && !phone && !bhk.length && !uploads.length && !attachments.length) {
           throw new Error("Enter any project detail or attach a file.");
         }
         if(phone && !/^\+?\d{7,15}$/.test(phone)) throw new Error("Enter a valid sales contact number.");
