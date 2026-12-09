@@ -173,6 +173,12 @@ dialog {
 #configurationSizes { display:grid; gap:10px; margin-top:12px; }
 #builderEditor .configuration-size label { display:grid; margin:0; }
 .configuration-size { border-top:1px solid var(--line); padding-top:10px; }
+.inventory-summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:10px; margin:14px 0 20px; }
+.inventory-summary article { padding:12px; border:1px solid var(--line); border-radius:10px; background:#fafcf9; }
+.inventory-summary strong { display:block; font:500 27px Georgia,serif; margin-top:4px; }
+.activity-heading { margin-top:16px; }
+.quick-contact { display:flex; gap:8px; flex-wrap:wrap; margin-top:5px; }
+.quick-contact a { font-size:13px; }
 </style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
 <aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button><button data-view="listings">Owner listings</button><button data-view="preleased">Pre-leased</button><button data-view="brokerage">Brokerage</button><button id="signOut" type="button">Sign out</button></nav><footer>Online lead workspace</footer></aside>
 <main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><button id="refresh" type="button">Refresh data</button><button id="add" class="primary">+ Add lead</button></div></header>
@@ -187,6 +193,7 @@ dialog {
   </div>
 </section>
 <div id="metrics" class="metrics"></div>
+<section id="dashboardInsights" class="panel" aria-labelledby="dashboardInsightsTitle"><div class="row"><h2 id="dashboardInsightsTitle">Inventory and recent activity</h2><button type="button" data-view="builders">Open builders</button></div><div id="inventorySummary" class="inventory-summary"></div><h3 class="activity-heading">Recent lead activity</h3><div id="recentActivity" class="queue-list"></div></section>
 <section id="queue" class="panel queue"><div class="row"><h2>Needs attention</h2><button data-view="followups">View follow-ups</button></div><div id="queueList" class="queue-list"></div></section>
 <section class="panel queue" id="visitPanel" hidden><h2>Scheduled site visits</h2><div id="upcomingVisits" class="queue-list"></div></section>
 <section id="reminderPanel" class="panel" hidden><h2>Reminders due</h2><div id="reminderRows" class="queue-list"></div></section>
@@ -202,8 +209,8 @@ dialog {
 <section id="preLeasedPanel" class="panel" hidden><h2>Pre-leased inventory</h2><p class="muted">Gross rental yield uses annual rent divided by asking price, before expenses.</p><div id="preLeasedRows" class="templates"></div></section>
 <details class="panel backup-panel" id="backupPanel">
   <summary>Lead backups</summary>
-  <p class="muted">Export your leads and templates, or restore them from a backup.</p>
-  <div class="row"><button id="export">Export backup</button><button id="import">Restore backup</button><button id="importCsv">Import CSV</button>
+  <p class="muted">The full JSON backup includes leads, builder projects, inventory, visits, activity, and templates. CSV exports are useful for spreadsheets.</p>
+  <div class="row"><button id="export">Export full backup</button><button id="exportLeadsCsv">Export leads CSV</button><button id="exportBuildersCsv">Export projects CSV</button><button id="import">Restore backup</button><button id="importCsv">Import CSV</button>
     <input type="file" id="backup" accept=".json,application/json" hidden></div>
   <p id="backupStatus" role="status"></p>
 </details>
@@ -214,7 +221,30 @@ window.skyshreeSync = {
   url: "https://ppmtcnpsycvksghypqlq.supabase.co",
   publishableKey: "sb_publishable_nQHDXEnW_tQ9t_kxgUkU7Q_w5KjtnF5",
 };
-</script><script>window.config={"stages":["New lead","Active negotiation","Site visit","Closed deal","Lost lead"],"sources":["Instagram","WhatsApp","Facebook","Google Maps","Broker referral","CSV import"],"types":["Apartment","Bungalow / Villa","Office","Shop / Showroom","Plot / Land","Warehouse","Other"],"leadFields":[["name","Client name"],["mobile","Mobile number"],["requirement","Requirement"],["budget","Budget"],["area","Preferred area in Ahmedabad"],["type","Property type"],["source","Lead source"],["date","Next follow-up date"],["status","Status"],["broker","Assigned broker"],["notes","Notes"]],"defaults":[{"id":"intro","name":"First response","body":"Hi {name}, this is {broker} from SkyShree Realty. Thanks for your property enquiry. Is {area} still your preferred area? When can we speak about your requirements?"},{"id":"visit","name":"Schedule a site visit","body":"Hi {name}, I have a {type} option in {area} to show you. What day and time would suit you for a site visit? — {broker}, SkyShree Realty"},{"id":"review","name":"Follow up after a visit","body":"Hi {name}, thanks for visiting the property in {area}. What did you think? I can clarify the pricing or share other options if helpful. — {broker}, SkyShree Realty"}]}</script><script>(function client() {
+</script><script>window.config={
+  "stages": ["New lead", "Active negotiation", "Site visit", "Closed deal", "Lost lead"],
+  "sources": ["Instagram", "WhatsApp", "Facebook", "Google Maps", "Broker referral", "CSV import"],
+  "types": ["Apartment", "Bungalow / Villa", "Office", "Shop / Showroom", "Plot / Land", "Warehouse", "Other"],
+  "leadFields": [["name", "Client name"], ["mobile", "Mobile number"], ["requirement", "Requirement"], ["budget", "Budget"], ["area", "Preferred area in Ahmedabad"], ["type", "Property type"], ["source", "Lead source"], ["date", "Next follow-up date"], ["status", "Status"], ["broker", "Assigned broker"], ["notes", "Notes"]],
+  "defaults": [
+    {"id": "intro", "name": "First response", "body": "Hi {name}, this is {broker} from SkyShree Realty. Thanks for your property enquiry. Is {area} still your preferred area? When can we speak about your requirements?"},
+    {"id": "visit", "name": "Schedule a site visit", "body": "Hi {name}, I have a {type} option in {area} to show you. What day and time would suit you for a site visit? — {broker}, SkyShree Realty"},
+    {"id": "review", "name": "Follow up after a visit", "body": "Hi {name}, thanks for visiting the property in {area}. What did you think? I can clarify the pricing or share other options if helpful. — {broker}, SkyShree Realty"},
+    {"id": "missed-call", "name": "Missed call follow-up", "body": "Hi {name}, I tried calling about your property enquiry. What time works for a quick call? You can also reply here if WhatsApp is easier.\n\nSkyShree Realty"},
+    {"id": "buyer-requirements", "name": "Confirm property requirements", "body": "Hi {name}, I’m narrowing down options for you. Could you confirm your preferred areas, budget range, and whether you’re looking to buy or rent? If you have a preferred size or configuration, please share that too.\n\nSkyShree Realty"},
+    {"id": "share-shortlist", "name": "Share shortlisted properties", "body": "Hi {name}, I’ve shortlisted a few properties based on what we discussed. I’ll share the options here. Let me know which ones you’d like more details on or would like to visit.\n\nSkyShree Realty"},
+    {"id": "share-brochure", "name": "Share brochure and floor plans", "body": "Hi {name}, I’ll share the project brochure and floor plans here. If a layout interests you, I can check current availability and get the latest price breakdown.\n\nSkyShree Realty"},
+    {"id": "visit-reminder", "name": "Site visit reminder", "body": "Hi {name}, just a quick reminder about our upcoming site visit. Does the time we agreed on still work for you? Let me know if you need the location pin or parking details.\n\nSkyShree Realty"},
+    {"id": "visit-reschedule", "name": "Reschedule a site visit", "body": "Hi {name}, can we reschedule the site visit? Please send me two dates or times that work for you, and I’ll check availability.\n\nSkyShree Realty"},
+    {"id": "price-update", "name": "Price or availability update", "body": "Hi {name}, I have an update on the property we discussed. Are you still considering it? I can share the latest price and availability here.\n\nSkyShree Realty"},
+    {"id": "offer-follow-up", "name": "Follow up on an offer", "body": "Hi {name}, just checking in on the offer we discussed. Would you like me to follow up on the same terms, or is there anything you’d like to revise first?\n\nSkyShree Realty"},
+    {"id": "reconnect-lead", "name": "Reconnect with a past enquiry", "body": "Hi {name}, are you still looking for property? If your preferred areas, budget, or timeline have changed, feel free to share an update and I’ll look for suitable options.\n\nSkyShree Realty"},
+    {"id": "owner-listing", "name": "Collect owner listing details", "body": "Hi {name}, thanks for speaking with SkyShree Realty. To prepare your listing, could you share the property location, size, expected price or rent, and a few recent photos? Please also let me know when viewings are possible."},
+    {"id": "investor-options", "name": "Confirm investment preferences", "body": "Hi {name}, to shortlist suitable investment properties, could you share your budget, preferred locations, and whether you’re looking for rental income or long-term appreciation? If you have a target rental yield, please share that too.\n\nSkyShree Realty"},
+    {"id": "deal-thank-you", "name": "Thank you after closing", "body": "Hi {name}, thank you for working with SkyShree Realty. If you have any questions about the next steps or handover, feel free to message me here."}
+  ]
+}
+</script><script>(function client() {
   const {stages,sources,types,leadFields,defaults} = window.config;
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -272,14 +302,30 @@ window.skyshreeSync = {
   }
   $("export").onclick = async () => {
     try {
-      const [leads,templates] = await Promise.all([api("leads"),api("templates")]);
-      const url = URL.createObjectURL(new Blob([JSON.stringify({leads,templates},null,2)],{type:"application/json"}));
+      const [leads,templates,builders] = await Promise.all([api("leads"),api("templates"),api("builders")]);
+      const backup={version:2,exportedAt:new Date().toISOString(),leads,templates,builders};
+      const url = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}));
       const link = document.createElement("a");
       link.href = url;
-      link.download = "skyshree-leads-"+today()+".json";
+      link.download = "skyshree-full-backup-"+today()+".json";
       link.click();
       setTimeout(()=>URL.revokeObjectURL(url),1000);
     } catch(error) { $("backupStatus").textContent = error.message; }
+  };
+  function exportCsv(rows,columns,filename) {
+    const cell=value=>'"'+String(value ?? "").replace(/"/g,'""')+'"';
+    const content=[columns.map(cell).join(","),...rows.map(row=>columns.map(key=>cell(Array.isArray(row[key])?row[key].join(" | "):row[key])).join(","))].join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\uFEFF"+content],{type:"text/csv;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download=filename+"-"+today()+".csv";link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  $("exportLeadsCsv").onclick=async()=>{
+    try { exportCsv(await api("leads"),["name","mobile","requirement","configuration","deal","budget","area","type","source","date","status","broker","notes"],"skyshree-leads"); }
+    catch(error) { $("backupStatus").textContent=error.message; }
+  };
+  $("exportBuildersCsv").onclick=async()=>{
+    try { exportCsv((await api("builders")).filter(project=>!project.listingMode),["name","company","salesTeam","phone","type","location","mapsUrl","size","minSize","maxSize","unit","bhk","projectNotes"],"skyshree-builder-projects"); }
+    catch(error) { $("backupStatus").textContent=error.message; }
   };
   $("import").onclick = () => $("backup").click();
   $("backup").onchange = async () => {
@@ -292,8 +338,10 @@ window.skyshreeSync = {
       const valid = (item,keys) => item && typeof item.id === "string" && /^[\w-]{1,200}$/.test(item.id) && keys.every(key=>typeof item[key] === "string");
       if(!Array.isArray(backup?.leads) || !Array.isArray(backup.templates) ||
          !backup.leads.every(item=>valid(item,leadFields.map(([key])=>key)) && stages.includes(item.status) && sources.includes(item.source) && types.includes(item.type)) ||
-         !backup.templates.every(item=>valid(item,["name","body"]))) throw new Error("Choose a SkyShree Realty backup file.");
-      for(const kind of ["leads","templates"]) {
+         !backup.templates.every(item=>valid(item,["name","body"])) ||
+         (backup.builders!==undefined && (!Array.isArray(backup.builders) || !backup.builders.every(item=>item && typeof item.id==="string" && typeof item==="object")))) throw new Error("Choose a SkyShree Realty backup file.");
+      for(const kind of ["leads","templates","builders"]) {
+        if(!Array.isArray(backup[kind])) continue;
         for(const item of backup[kind]) {
           try {
             if(await api(kind,item,true)) added++;
@@ -351,6 +399,7 @@ window.skyshreeSync = {
   function render() {
     $("clock").textContent = new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",month:"long",day:"numeric"});
     $("workspaceDocuments").hidden=$("metrics").hidden=$("queue").hidden=view!=="dashboard";
+    $("dashboardInsights").hidden=view!=="dashboard";
     $("pipeline").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
     $("builderPanel").hidden=view!=="builders";
     $("add").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
@@ -374,15 +423,34 @@ window.skyshreeSync = {
     $("metrics").innerHTML=stages.map((stage,i)=>'<button class="metric" data-stage="'+i+'" aria-pressed="'+(filterStatus===stage)+'"><span>'+stageLabels[i]+'</span><strong>'+leads.filter(l=>l.status===stage).length+'</strong></button>').join("");
     const queue=leads.filter(due).sort(dateOrder);
     $("queueList").innerHTML=queue.length?queue.slice(0,5).map(l=>'<button data-lead="'+esc(l.id)+'"><span>'+esc(l.name)+' · '+esc(l.area||l.type)+'</span><span class="'+(l.date && l.date<today()?"attention":"muted")+'">'+(!l.date?"New · unscheduled":l.date===today()?"Due today":"Overdue · "+dateText(l.date))+'</span></button>').join(""):'<p class="muted">No open leads need attention today.</p>';
+    renderDashboardInsights();
     const broker=$("brokerFilter").value;
     $("brokerFilter").innerHTML='<option value="">All brokers</option>'+options([...new Set(leads.map(l=>l.broker).filter(Boolean))].sort(),broker);
     $("stageFilter").value=filterStatus;
     const search=$("search").value.trim().toLowerCase();
     const filtered=leads.filter(l=>(view!=="followups"||live(l))&&(!filterStatus||l.status===filterStatus)&&(! $("sourceFilter").value || l.source===$("sourceFilter").value)&&(! $("typeFilter").value||l.type===$("typeFilter").value)&&(!broker||l.broker===broker)&&[l.name,l.mobile,l.area,l.budget,l.requirement,l.broker].some(v=>v.toLowerCase().includes(search)));
     if(view==="followups") filtered.sort(dateOrder);
-    $("records").innerHTML=filtered.length?'<table role="table" aria-label="Leads"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Compare</th><th role="columnheader" scope="col">Client</th><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Budget</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Follow-up</th><th role="columnheader" scope="col">Broker</th></tr></thead><tbody role="rowgroup">'+filtered.map(l=>'<tr role="row"><td role="cell" data-label="Compare"><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td role="cell" data-label="Client"><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small></td><td role="cell" data-label="Property">'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td role="cell" data-label="Budget">'+esc(l.budget||"—")+'</td><td role="cell" data-label="Status"><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td role="cell" data-label="Follow-up" class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td role="cell" data-label="Broker">'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
+    $("records").innerHTML=filtered.length?'<table role="table" aria-label="Leads"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Compare</th><th role="columnheader" scope="col">Client</th><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Budget</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Follow-up</th><th role="columnheader" scope="col">Broker</th></tr></thead><tbody role="rowgroup">'+filtered.map(l=>'<tr role="row"><td role="cell" data-label="Compare"><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td role="cell" data-label="Client"><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small><span class="quick-contact"><a href="tel:'+esc(l.mobile)+'">Call</a><a href="https://wa.me/'+(l.mobile.startsWith("+")?esc(l.mobile.slice(1)):"91"+esc(l.mobile))+'" target="_blank" rel="noopener noreferrer">WhatsApp</a></span></td><td role="cell" data-label="Property">'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td role="cell" data-label="Budget">'+esc(l.budget||"—")+'</td><td role="cell" data-label="Status"><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td role="cell" data-label="Follow-up" class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td role="cell" data-label="Broker">'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
     $("templateList").innerHTML=allTemplates().map(t=>'<article><div class="row"><h3>'+esc(t.name)+'</h3><button data-template="'+esc(t.id)+'">Edit</button></div><p class="muted">'+esc(t.body)+'</p></article>').join("");
     compareLabel();
+  }
+  function renderDashboardInsights() {
+    const rows=inventoryRows();
+    const projects=builders.filter(project=>!project.listingMode);
+    const summary=[
+      ["Builder projects",projects.length],
+      ["Units tracked",rows.length],
+      ["Available",rows.filter(row=>row.unit.status==="Available").length],
+      ["On hold",rows.filter(row=>row.unit.status==="On hold").length],
+      ["Booked",rows.filter(row=>row.unit.status==="Booked").length]
+    ];
+    $("inventorySummary").innerHTML=summary.map(([label,count])=>'<article><span class="muted">'+esc(label)+'</span><strong>'+count+'</strong></article>').join("");
+    const events=leads.flatMap(lead=>[
+      ...(lead.activity ?? []).map(item=>({...item,lead})),
+      ...(lead.visits ?? []).map(item=>({date:item.date,kind:"Site visit · "+item.status,note:item.place || "",lead})),
+      ...(lead.lastContact ? [{date:lead.lastContact,kind:"Last contacted",note:"",lead}] : [])
+    ]).filter(item=>item.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
+    $("recentActivity").innerHTML=events.length?events.map(item=>'<button data-lead="'+esc(item.lead.id)+'"><span><strong>'+esc(item.lead.name)+'</strong> · '+esc(item.kind)+(item.note?' · '+esc(item.note):'')+'</span><span class="muted">'+esc(dateText(item.date))+'</span></button>').join(""):'<p class="muted">Log a call, message, meeting, note, or visit from a lead to see recent activity here.</p>';
   }
   function allTemplates() {
     return [...defaults.filter(t=>!templates.some(saved=>saved.id===t.id)),...templates];
@@ -428,7 +496,14 @@ window.skyshreeSync = {
       else control='<input name="'+key+'" type="'+({date:"date",mobile:"tel"}[key]||"text")+'" value="'+esc(value)+'" placeholder="'+esc(placeholders[key])+'" maxlength="240"'+required+'>';
       return '<label class="'+(["notes","requirement"].includes(key)?"wide":"")+'">'+label+control+'</label>';
     }).join("");
-    dialog(lead.id?"Edit lead":"Add lead",'<form id="editor"><div class="formgrid">'+fields+'<label>Last contacted<input name="lastContact" type="date" value="'+esc(lead.lastContact)+'" max="'+today()+'"></label></div><div class="row"><button class="primary" type="submit">Save lead</button>'+(lead.id?'<button type="button" id="message">WhatsApp message</button><button type="button" id="matches">Matching properties</button><button type="button" id="visits">Site visits</button><button type="button" id="leadReminders">Reminders</button><button type="button" id="leadActivity">Activity</button><button type="button" id="leadCommission">Brokerage</button><button type="button" id="contacted">Set last contacted to today</button>':'')+'</div></form>');
+    dialog(lead.id?"Edit lead":"Add lead",'<form id="editor"><div class="formgrid">'+fields+
+      '<label>Project category<select name="projectType"><option value="">Any category</option>'+options(propertyTypes,lead.projectType||"")+'</select></label>'+ 
+      '<label>Configuration<select name="configuration"><option value="">Any configuration</option>'+options(configurations,lead.configuration||"")+'</select></label>'+ 
+      '<label>Looking for<select name="deal"><option value="">Buy or rent</option>'+options(["Buy","Rent"],lead.deal||"")+'</select></label>'+ 
+      '<label>Minimum size<input name="areaMin" type="number" min="0" step="any" value="'+esc(lead.areaMin)+'" placeholder="Optional"></label>'+ 
+      '<label>Maximum size<input name="areaMax" type="number" min="0" step="any" value="'+esc(lead.areaMax)+'" placeholder="Optional"></label>'+ 
+      '<label>Size unit<select name="areaUnit"><option value="">Any unit</option>'+options(sizes,lead.areaUnit||"")+'</select></label>'+ 
+      '<label>Last contacted<input name="lastContact" type="date" value="'+esc(lead.lastContact)+'" max="'+today()+'"></label></div><div class="row"><button class="primary" type="submit">Save lead</button>'+(lead.id?'<a class="action" href="tel:'+esc(lead.mobile)+'">Call client</a><button type="button" id="message">WhatsApp message</button><button type="button" id="matches">Matching properties</button><button type="button" id="visits">Site visits</button><button type="button" id="leadReminders">Reminders</button><button type="button" id="leadActivity">Activity</button><button type="button" id="leadCommission">Brokerage</button><button type="button" id="contacted">Set last contacted to today</button>':'')+'</div></form>');
     if(lead.id) {
       $("message").onclick=()=>messageForm(lead);
       $("matches").onclick=()=>showMatches(lead).catch(error=>{
@@ -465,6 +540,7 @@ window.skyshreeSync = {
     displayAreas();
     bindSave("leads",lead,(data)=>{
       addCustom();
+      if(data.areaMin && data.areaMax && Number(data.areaMin)>Number(data.areaMax)) throw new Error("Minimum size must be less than or equal to maximum size.");
       data.area=selectedAreas.join(", ");
       data.mobile=data.mobile.replace(/[\s()-]/g,"");
       if(/^91[6-9]\d{9}$/.test(data.mobile)) data.mobile="+"+data.mobile;
@@ -578,8 +654,7 @@ window.skyshreeSync = {
   async function load() {
     if(!account) return false;
     const request=++generation;
-    const kinds=["leads","templates"];
-    if(["builders","preleased","listings"].includes(view)) kinds.push("builders");
+    const kinds=["leads","templates","builders"];
     const results=await Promise.allSettled(kinds.map(kind=>api(kind)));
     if(request!==generation) return false;
     const errors=[];
@@ -1008,6 +1083,11 @@ window.skyshreeSync = {
   const unitKey = (project,unit) => project.id + "/" + unit.id;
   const inventoryRows = () => builders.flatMap(project =>
     (project.listingMode ? [listingUnit(project)] : (project.units ?? [])).map(unit => ({project,unit})));
+  const unitAreaDetails = (project,unit) => {
+    const configured=project.configurationSizes?.[unit.bhk] ?? {};
+    const size=unit.superBuiltUpArea || configured.size || (project.size && !project.minSize ? project.size : "");
+    return {size:Number(size)||0,unit:unit.areaUnit||configured.unit||project.unit||""};
+  };
 
   function replaceRecord(kind, saved) {
     if(kind==="builders") builders=[saved,...builders.filter(item=>item.id!==saved.id)];
@@ -1097,6 +1177,7 @@ window.skyshreeSync = {
 
   const normalize = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g," ");
   const leadBhk = lead => {
+    if(lead.configuration) return lead.configuration;
     const text=(lead.requirement ?? "") + " " + (lead.notes ?? "");
     const rooms=text.match(/\b(\d+)\s*(?:\+\s*)?bhk\b/i);
     if(rooms) return Number(rooms[1])>=6 ? "6+ BHK" : rooms[1] + " BHK";
@@ -1118,10 +1199,13 @@ window.skyshreeSync = {
     const rows=inventoryRows();
     dialog("Matching properties · " + lead.name,'<form id="featureForm"><div class="formgrid">' +
       inputField("area","Preferred areas (comma-separated)",lead.area) +
-      selectField("deal","Looking for",["Buy","Rent"],/\b(rent|rental|lease)\b/i.test(lead.requirement ?? "") ? "Rent" : "Buy") +
+      selectField("deal","Looking for",["Buy","Rent"],lead.deal || (/\b(rent|rental|lease)\b/i.test(lead.requirement ?? "") ? "Rent" : "Buy")) +
       inputField("budget","Maximum budget (₹)",budgetLimit(lead.budget),'type="number" min="1" step="1"') +
       selectField("bhk","Configuration",configurations,leadBhk(lead),true) +
-      selectField("type","Property type",propertyTypes,leadPropertyType(lead),true) +
+      inputField("areaMin","Minimum size",lead.areaMin,'type="number" min="0" step="any"') +
+      inputField("areaMax","Maximum size",lead.areaMax,'type="number" min="0" step="any"') +
+      selectField("areaUnit","Size unit",sizes,lead.areaUnit,true) +
+      selectField("type","Property type",propertyTypes,lead.projectType || leadPropertyType(lead),true) +
       '</div><div id="matchRows" class="templates"></div><p id="matchCount" class="notice" role="status"></p>' +
       '<div class="row"><button class="primary" type="submit">Save shortlist</button><button type="button" id="shareShortlist">WhatsApp property sheet</button><button type="button" id="matchBack">Back to lead</button></div></form>');
     const form=$("featureForm");
@@ -1131,6 +1215,9 @@ window.skyshreeSync = {
       const matches=rows.filter(({project,unit})=>picked.has(unitKey(project,unit)) ||
         (unit.status==="Available" && (!preferredAreas.length || preferredAreas.some(area=>normalize(project.location).includes(area))) &&
           (!values.budget || (Number(values.deal==="Rent" ? unit.rent : unit.price)>0 && Number(values.deal==="Rent" ? unit.rent : unit.price)<=Number(values.budget))) &&
+          (!values.areaMin || unitAreaDetails(project,unit).size>=Number(values.areaMin)) &&
+          (!values.areaMax || unitAreaDetails(project,unit).size<=Number(values.areaMax)) &&
+          (!values.areaUnit || unitAreaDetails(project,unit).unit===values.areaUnit) &&
           (!values.bhk || (project.listingMode ? project.bhk?.includes(values.bhk) : unit.bhk===values.bhk)) &&
           (values.deal==="Rent" ? project.listingMode==="Rental" : project.listingMode!=="Rental") &&
           (!values.type || project.type===values.type)));
@@ -1154,8 +1241,10 @@ window.skyshreeSync = {
     };
     $("matchBack").onclick=()=>leadForm(lead);
     $("shareShortlist").onclick=()=>propertySheet(lead,rows.filter(({project,unit})=>unit.status==="Available"&&picked.has(unitKey(project,unit))));
-    bindFeatureForm(form,async ()=>{
-      const saved=await api("leads",{...lead,shortlist:[...picked]});
+    bindFeatureForm(form,async values=>{
+      if(values.areaMin && values.areaMax && Number(values.areaMin)>Number(values.areaMax)) throw new Error("Minimum size must be less than or equal to maximum size.");
+      const saved=await api("leads",{...lead,area:values.area,deal:values.deal,budget:values.budget,
+        configuration:values.bhk,projectType:values.type,areaMin:values.areaMin,areaMax:values.areaMax,areaUnit:values.areaUnit,shortlist:[...picked]});
       if(account!==owner) return;
       replaceRecord("leads",saved);
       if($("featureForm")===form) leadForm(saved);
@@ -1283,7 +1372,7 @@ window.skyshreeSync = {
 
   const cleanPhone = value => String(value ?? "").replace(/[\s()-]/g,"").replace(/^\+?91(?=[6-9]\d{9}$)/,"");
   const csvColumns={
-    leads:["name","mobile","requirement","budget","area","type","source","date","status","broker","notes"],
+    leads:["name","mobile","requirement","configuration","deal","projectType","areaMin","areaMax","areaUnit","budget","area","type","source","date","status","broker","notes"],
     builders:["name", "company", "salesTeam", "phone", "location", "type", "size", "unit", "mapsUrl", "driveUrl", "bhk", "configurationSizes", "projectNotes"]
   };
   const headerKey=value=>value.toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -1327,7 +1416,13 @@ window.skyshreeSync = {
             data.mobile=cleanPhone(data.mobile);
             if(!/^(?:[6-9]\d{9}|\+[1-9]\d{7,14})$/.test(data.mobile) ||
               (data.type && !types.includes(data.type)) || (data.source && !sources.includes(data.source)) ||
-              (data.status && !stages.includes(data.status)) || (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date))) { invalid++; continue; }
+              (data.status && !stages.includes(data.status)) || (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date)) ||
+              (data.configuration && !configurations.includes(data.configuration)) ||
+              (data.deal && !["Buy","Rent"].includes(data.deal)) ||
+              (data.projectType && !propertyTypes.includes(data.projectType)) ||
+              (data.areaUnit && !sizes.includes(data.areaUnit)) ||
+              (data.areaMin && !(Number(data.areaMin)>0)) || (data.areaMax && !(Number(data.areaMax)>0)) ||
+              (data.areaMin && data.areaMax && Number(data.areaMin)>Number(data.areaMax))) { invalid++; continue; }
             data.requirement ||= "Imported enquiry";
             data.type ||= "Other";
             data.source ||= "CSV import";
