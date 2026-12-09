@@ -712,7 +712,7 @@ window.skyshreeSync = {
     const files=[...(project.brochures ?? (project.brochure ? [project.brochure] : [])),...(project.photos ?? [])];
     dialog(projectName(project), (details.length ? '<dl class="formgrid builder-details">'+details.map(([label,value])=>
       '<div><dt>'+esc(label)+'</dt><dd>'+esc(value)+'</dd></div>').join("")+'</dl>' : '<p class="notice muted">No project details saved.</p>')+
-      projectDocumentLinks(project)+(files.length ? '<h3>Project files</h3><div class="row project-documents" id="builderViewFiles">'+
+      (project.projectNotes ? '<h3>Project notes</h3><p style="white-space:pre-wrap">'+esc(project.projectNotes)+'</p>' : '')+projectDocumentLinks(project)+(files.length ? '<h3>Project files</h3><div class="row project-documents" id="builderViewFiles">'+
         files.map((file,index)=>'<button type="button" data-view-file="'+index+'">'+esc(file.name)+'</button>').join("")+'</div>' : '')+
       '<div class="row linkbar"><button id="editBuilderFromView" type="button" class="primary">Edit</button></div>');
     $("editBuilderFromView").onclick=()=>builderForm(project);
@@ -734,6 +734,20 @@ window.skyshreeSync = {
     };
   }
 
+  const builderContactFields=["company","salesTeam","phone"];
+  const builderContactKey=project=>JSON.stringify([
+    normalize(project.company),normalize(project.salesTeam),cleanPhone(project.phone)
+  ]);
+  function savedBuilderContacts(projects) {
+    const contacts=new Map();
+    for(const project of projects) {
+      if(project.listingMode || !builderContactFields.some(key=>String(project[key] ?? "").trim())) continue;
+      contacts.set(builderContactKey(project),project);
+    }
+    const label=project=>builderContactFields.map(key=>project[key]).filter(Boolean).join(" · ");
+    return [...contacts.values()].map(project=>({project,label:label(project)})).sort((a,b)=>a.label.localeCompare(b.label));
+  }
+
   function builderForm(project = {}) {
     const brochures = project.brochures ?? (project.brochure ? [project.brochure] : []);
     const photos = project.photos ?? [];
@@ -752,10 +766,16 @@ window.skyshreeSync = {
       '<label id="customBuilderArea" hidden>Area name<input name="customArea" value="' +
       esc(customLocation ? project.location : "") + '"></label></div>';
     const isListing=Boolean(project.listingMode);
+    const contacts=isListing ? [] : savedBuilderContacts(builders);
+    const selectedContact=contacts.findIndex(contact=>builderContactKey(contact.project)===builderContactKey(project));
+    const contactPicker=contacts.length ? '<label class="wide">Saved sales contacts<select id="builderContactPicker">'+
+      '<option value="">Add a new contact</option>'+contacts.map(({label},index)=>
+        '<option value="'+index+'"'+(index===selectedContact ? ' selected' : '')+'>'+esc(label)+'</option>').join("")+
+      '</select></label>' : "";
     dialog(isListing ? (project.id ? "Edit owner listing" : "Add owner listing") : (project.id ? "Edit builder project" : "Add builder project"),
       '<form id="builderEditor"><div class="formgrid">' +
       field("name", isListing ? "Listing / property name" : "Building / project name") +
-      (isListing ? selectField("listingMode","Listing type",listingModes,project.listingMode) : field("company", "Builder / company name")) +
+      (isListing ? selectField("listingMode","Listing type",listingModes,project.listingMode) : contactPicker + field("company", "Builder / company name")) +
       field("salesTeam", isListing ? "Owner name" : "Sales team / contact name") + field("phone", "Contact number", "tel") +
       (isListing ? selectField("listingStatus","Availability",["Available","On hold","Booked","Sold","Rented"],project.listingStatus) +
         field("asking","Asking price (₹)","number") + field("monthlyRent","Monthly rent (₹)","number") +
@@ -780,7 +800,7 @@ window.skyshreeSync = {
           '<label>Unit<select name="configurationUnit'+index+'"><option value="">Select unit</option>'+
           options(sizes,measurement.unit)+'</select></label></div>';
       }).join("")+'</div>' : '')+
-      '</fieldset><div class="formgrid">' +
+      '</fieldset><div class="formgrid"><label class="wide">Project notes<textarea name="projectNotes" maxlength="12000">'+esc(project.projectNotes)+'</textarea></label>' +
       '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
       '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
       '<p class="muted">Up to 20 MB per file. You can select multiple PDFs and photos. New files are added to this project.</p>' +
@@ -788,6 +808,21 @@ window.skyshreeSync = {
         '<button type="button" data-attachment="' + index + '">' + esc(file.name) + '</button>').join("") + '</div>' : '') +
       '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div></form>');
     const form = $("builderEditor");
+    const contactChoice=$("builderContactPicker");
+    if(contactChoice) {
+      contactChoice.onchange=()=>{
+        const contact=contactChoice.value==="" ? null : contacts[Number(contactChoice.value)]?.project;
+        builderContactFields.forEach(key=>{form.elements[key].value=contact?.[key] ?? "";});
+        if(!contact) form.elements.company.focus();
+      };
+      builderContactFields.forEach(key=>{
+        form.elements[key].addEventListener("input",()=>{
+          const entered=Object.fromEntries(builderContactFields.map(field=>[field,form.elements[field].value]));
+          const index=contacts.findIndex(contact=>builderContactKey(contact.project)===builderContactKey(entered));
+          contactChoice.value=index<0 ? "" : String(index);
+        });
+      });
+    }
     const area = form.elements.areaChoice;
     const refreshArea = () => { $("customBuilderArea").hidden = area.value !== "__other"; };
     refreshArea();
@@ -873,6 +908,7 @@ window.skyshreeSync = {
       if(isListing) for(const key of ["listingMode","listingStatus","asking","monthlyRent","deposit","furnishing"]) {
         details[key]=(values.get(key) ?? "").trim();
       }
+      details.projectNotes=(values.get("projectNotes") ?? "").trim();
       if(!isListing) {
         details.mapsUrl=(values.get("mapsUrl") ?? "").trim();
         details.configurationSizes=Object.fromEntries(configurations.flatMap((configuration,index)=>{
@@ -1248,14 +1284,14 @@ window.skyshreeSync = {
   const cleanPhone = value => String(value ?? "").replace(/[\s()-]/g,"").replace(/^\+?91(?=[6-9]\d{9}$)/,"");
   const csvColumns={
     leads:["name","mobile","requirement","budget","area","type","source","date","status","broker","notes"],
-    builders:["name","company","salesTeam","phone","location","type","size","unit"]
+    builders:["name", "company", "salesTeam", "phone", "location", "type", "size", "unit", "mapsUrl", "driveUrl", "bhk", "configurationSizes", "projectNotes"]
   };
   const headerKey=value=>value.toLowerCase().replace(/[^a-z0-9]/g,"");
 
   function csvImportDialog() {
     dialog("Import CSV",'<form id="csvForm"><div class="formgrid"><label>Import into<select name="kind"><option value="leads">Leads</option><option value="builders">Builder projects</option></select></label>' +
       '<label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label></div>' +
-      '<p class="muted">Export CSV from Numbers or Excel. Use the template headers. Existing rows with the same lead mobile or project name, company and location are skipped.</p>' +
+      '<p class="muted">Export CSV from Numbers or Excel. Use the template headers. Existing rows with the same lead mobile or builder project name are skipped.</p>' +
       '<div class="row linkbar"><button type="submit" class="primary">Import CSV</button><button type="button" id="csvTemplate">Download CSV template</button></div><p id="csvResult" class="notice" role="status"></p></form>');
     const form=$("csvForm");
     $("csvTemplate").onclick=()=>{
@@ -1281,6 +1317,7 @@ window.skyshreeSync = {
           [record.name,record.company,record.location].map(normalize).join("|");
         const existing=await api(kind);
         const seen=new Set(existing.map(key));
+        const projectNames=new Set(existing.filter(record=>!record.listingMode).map(record=>normalize(record.name)));
         for(const row of rows) {
           if(account!==owner || $("csvForm")!==form || !$("modal").open) break;
           if(row.length!==headers.length) { invalid++; continue; }
@@ -1297,10 +1334,27 @@ window.skyshreeSync = {
             data.status ||= stages[0];
           } else if((data.type && !propertyTypes.includes(data.type)) || (data.unit && !sizes.includes(data.unit)) ||
             (data.size && !(Number(data.size)>0)) || (data.phone && !/^\+?\d{7,15}$/.test(data.phone.replace(/[\s()-]/g,"")))) { invalid++; continue; }
-          if(kind==="builders") data.phone=data.phone.replace(/[\s()-]/g,"");
+          if(kind==="builders") {
+            data.phone=data.phone.replace(/[\s()-]/g,"");
+            if(projectNames.has(normalize(data.name))) { skipped++; continue; }
+            const configurationsFromCsv=data.bhk.split("|").map(value=>value.trim()).filter(Boolean);
+            try {
+              const measurements=JSON.parse(data.configurationSizes || "{}");
+              if(!measurements || Array.isArray(measurements) || typeof measurements!=="object" ||
+                configurationsFromCsv.some(value=>!configurations.includes(value)) ||
+                Object.entries(measurements).some(([label,value])=>!configurationsFromCsv.includes(label) ||
+                  !value || !Number.isFinite(Number(value.size)) || Number(value.size)<=0 ||
+                  (value.unit && !sizes.includes(value.unit))) ||
+                (data.mapsUrl && !projectMapsUrl(data.mapsUrl)) ||
+                (data.driveUrl && !googleProjectUrl(data.driveUrl,"drive"))) throw new Error("Invalid builder details");
+              data.bhk=[...new Set(configurationsFromCsv)];
+              data.configurationSizes=Object.fromEntries(Object.entries(measurements).map(([label,value])=>
+                [label,{size:String(value.size),unit:value.unit || ""}]));
+            } catch { invalid++; continue; }
+          }
           const identity=key(data);
           if(seen.has(identity)) { skipped++; continue; }
-          try { await api(kind,data); seen.add(identity); added++; }
+          try { await api(kind,data); seen.add(identity); if(kind==="builders") projectNames.add(normalize(data.name)); added++; }
           catch { failed++; }
         }
         if(account===owner) await load();
