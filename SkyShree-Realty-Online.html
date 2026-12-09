@@ -2,161 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkyShree Realty | Lead workspace</title>
 <style>
 :root{color-scheme:light;--nav:#142a23;--ink:#142921;--muted:#50645b;--line:#dce6de;--bg:#f2f6f1;--green:#1b5e44;--mint:#d7eddf;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button,a,input,select,textarea{border-radius:8px}button,.action{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 14px;font-weight:650;text-decoration:none}button:hover,.action:hover{background:#e9f3eb}button:disabled{opacity:.5;cursor:default}.primary{background:var(--green);border-color:var(--green);color:#fff}.primary:hover{background:#124631}button:focus-visible,a:focus-visible{outline:3px solid #70ab8b;outline-offset:3px}.layout{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}aside{background:var(--nav);color:white;padding:26px 18px;display:flex;flex-direction:column;gap:40px}.brand{display:flex;gap:12px;align-items:center;font-weight:750}.mark{display:grid;place-items:center;background:#dbede0;color:#194a35;width:41px;height:41px;border-radius:11px;flex:none}.brand small,aside footer{color:#c8dbd0;font-weight:450;display:block;font-size:14px}nav{display:grid;gap:6px}nav button{text-align:left;color:#e3eee7;background:transparent;border-color:transparent}nav button:hover,nav button[aria-current="page"]{background:#28493b;color:white}aside footer{margin-top:auto;padding:0 8px}main{width:100%;max-width:1580px;padding:32px clamp(18px,3vw,46px) 52px;margin:auto;align-self:start}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#48725e}h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(34px,4vw,56px);font-weight:500;letter-spacing:-.05em;margin:4px 0 8px}h2{font-size:22px;letter-spacing:-.025em}h3{font-size:17px}.muted,small{color:var(--muted)}small{font-size:13px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 18px}.metric{padding:16px;text-align:left;min-height:100px;display:grid;gap:10px;border-radius:12px}.metric span{font-size:14px}.metric strong{font:500 34px Georgia,serif}.metric[aria-pressed=true]{background:var(--mint);border-color:#92c4a6}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin:0 0 18px}.queue{background:#e6f1e8}.queue-list{display:grid;gap:8px;margin-top:12px}.queue-list button{text-align:left;display:flex;justify-content:space-between;gap:12px}.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.filters input{flex:1 1 220px}.filters select{flex:0 1 auto;max-width:100%}input,select,textarea{padding:9px 11px;border:1px solid #bfcfc4;background:white;color:var(--ink);min-width:0;width:100%}select{appearance:none;padding-right:30px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23445c50' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);background:#f4f7f4;white-space:nowrap}td small{display:block;margin-top:4px}td input[type=checkbox]{width:auto}td button.link{padding:0;border:0;background:none;color:var(--green);text-align:left}.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#e6eef9;color:#274167;font-weight:650;white-space:nowrap}.s1{background:#f6ead3;color:#6e4a15}.s2{background:#ede6fa;color:#53377c}.s3{background:#ddf0e4;color:#235840}.s4,.overdue{background:#f8e6e3;color:#822f28}.empty{padding:24px 0;color:var(--muted)}.status{margin:12px 0;color:#822f28}.status:empty{display:none}dialog{width:min(720px,calc(100% - 24px));max-height:90vh;border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink)}dialog::backdrop{background:#0c2019aa}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.wide{grid-column:1/-1}label{display:grid;gap:5px;font-size:14px;font-weight:650}textarea{resize:vertical;min-height:78px}.templates{display:grid;gap:12px;margin-top:15px}.templates article{border:1px solid var(--line);padding:14px;border-radius:10px}.templates p{margin:8px 0;white-space:pre-wrap}.hidden,[hidden]{display:none!important}.attention{font-weight:700;color:#822f28}.notice{margin:12px 0}.linkbar{margin-top:16px}.nowrap{white-space:nowrap}@media(max-width:980px){.metrics{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}.layout{grid-template-columns:185px minmax(0,1fr)}}@media(max-width:690px){.layout{display:block}aside{padding:14px;gap:11px}nav{display:flex;flex-wrap:wrap}aside footer{display:none}main{padding-top:21px}.formgrid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}}
-#builderEditor fieldset { margin: 0 0 16px; } #builderEditor fieldset label { display:inline-flex; align-items:center; gap:6px; margin:4px 12px 4px 0; } #builderEditor input[type=checkbox] { width:auto; }
-.builder-size { display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:10px; align-items:end; }
-.builder-size label { display:block; }
-:root {
-  --bg:#f4f6f2;
-  --line:#dbe4dc;
-  --surface-radius:16px;
-  --shadow:0 10px 30px #152c2210;
-}
-body { line-height:1.5; }
-.layout {
-  grid-template-columns:clamp(184px, 19vw, 240px) minmax(0, 1fr);
-  min-height:100dvh;
-}
-aside { position:sticky; top:0; align-self:start; min-height:100dvh; gap:30px; }
-nav button { min-height:44px; }
-nav button[aria-current="page"] { box-shadow:inset 3px 0 #a5d3b6; }
-main { min-width:0; margin:0 auto; }
-.workspace-header { margin-bottom:24px; align-items:flex-end; }
-.header-actions { justify-content:flex-start; }
-.panel { border-radius:var(--surface-radius); box-shadow:var(--shadow); padding:clamp(14px, 2vw, 24px); }
-.metrics { grid-template-columns:repeat(auto-fit, minmax(min(128px, 100%), 1fr)); margin-top:0; }
-.metric { align-content:space-between; }
-.filters { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(145px, 100%), 1fr)); }
-.filters #search { grid-column:1 / -1; }
-.filters select { width:100%; }
-.filters button { justify-self:start; }
-button, .action, input:not([type=checkbox]), select { min-height:44px; }
-:where(input, select, textarea):focus-visible { outline:3px solid #70ab8b; outline-offset:2px; }
-input[type=checkbox] { accent-color:var(--green); width:18px; height:18px; }
-table { overflow-wrap:anywhere; }
-.table-wrap { max-width:100%; overscroll-behavior-inline:contain; }
-#records table { min-width:710px; }
-#records tbody tr:hover { background:#f7faf7; }
-#records td button.link { min-height:32px; }
-.compare-table table { min-width:560px; }
-.compare-table th:first-child { position:sticky; left:0; background:#f4f7f4; }
-.templates { grid-template-columns:repeat(auto-fit, minmax(min(245px, 100%), 1fr)); }
-.templates article { min-width:0; background:#fafcf9; overflow-wrap:anywhere; }
-.templates h3 { flex:1 1 130px; }
-#builderEditor .formgrid { align-items:start; }
-#builderEditor fieldset { border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
-#builderEditor fieldset label { min-height:40px; }
-#builderEditor .row { justify-content:flex-start; margin-top:12px; }
-#builderEditor [data-attachment] { min-width:0; max-width:100%; overflow-wrap:anywhere; }
-.builder-size > label, .builder-size div label { display:grid; }
-#customBuilderArea { margin-top:10px; }
-dialog {
-  width:min(760px, calc(100% - 24px));
-  max-height:min(90dvh, 920px);
-  overflow:auto;
-  overscroll-behavior:contain;
-  box-shadow:0 24px 70px #0a20194d;
-  padding:0 clamp(14px, 3vw, 26px) 18px;
-}
-.modal-header {
-  position:sticky;
-  top:0;
-  z-index:1;
-  background:white;
-  padding:14px 0;
-  border-bottom:1px solid var(--line);
-}
-.modal-header h2 { flex:1; min-width:0; overflow-wrap:anywhere; }
-#modalBody { padding:4px 0; overflow-wrap:anywhere; }
-#signInPanel { min-height:100dvh; display:grid; align-items:center; padding-block:24px; }
-#signInPanel .panel { margin:0; padding:clamp(20px, 5vw, 42px); }
-#signIn button { grid-column:1 / -1; }
-.backup-panel { margin-top:20px; }
-.backup-panel summary { cursor:pointer; font-weight:650; }
-.backup-panel .row { margin-top:12px; }
-.queue-list button { flex-wrap:wrap; overflow-wrap:anywhere; }
-@media (max-width:900px) {
-  .layout { display:block; }
-  aside { min-height:0; padding:12px clamp(12px, 3vw, 24px); gap:8px; z-index:2; }
-  aside footer { display:none; }
-  #mainContent { scroll-margin-top:108px; }
-  nav { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:3px; }
-  nav button { text-align:center; padding:6px 3px; font-size:clamp(11px, 2vw, 14px); line-height:1.2; }
-  nav button[aria-current="page"] { box-shadow:inset 0 -3px #a5d3b6; }
-  main { padding:18px clamp(12px, 3vw, 24px) 30px; }
-}
-@media (max-width:720px) {
-  #records table, #records tbody { display:block; min-width:0; }
-  #records thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
-  #records tbody { display:grid; gap:10px; }
-  #records tr {
-    display:grid;
-    grid-template-columns:repeat(2, minmax(0, 1fr));
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:8px 10px;
-    background:#fafcf9;
-  }
-  #records td { display:block; border:0; padding:5px 4px; white-space:normal; }
-  #records td::before { content:attr(data-label); display:block; color:var(--muted); font-size:12px; font-weight:650; }
-  #records td[data-label="Client"] { order:-2; grid-column:1 / -1; }
-  #records td[data-label="Client"]::before { display:none; }
-  #records td[data-label="Compare"] { order:1; display:flex; align-items:center; gap:5px; }
-  #records td button.link { font-size:16px; }
-  .formgrid { grid-template-columns:minmax(0, 1fr); }
-}
-@media (max-width:390px) {
-  .header-actions { width:100%; gap:6px; }
-  .header-actions button { flex:1 1 auto; padding-inline:8px; }
-  .metrics { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
-  .metric { min-height:84px; padding:10px; }
-  .panel .row { gap:8px; }
-  #records .badge { white-space:normal; }
-}
-@media (max-width:420px) { nav { grid-template-columns:repeat(3,minmax(0,1fr)); } #mainContent { scroll-margin-top:152px; } }
-#builderRange { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.builder-floor { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:10px; margin-bottom:10px; }
-@media (max-width:480px) { .builder-size { grid-template-columns:minmax(0,1fr); } }
-@media (max-width:900px) { nav { grid-template-columns:repeat(4,minmax(0,1fr)); } #mainContent { scroll-margin-top:152px; } }
-.project-documents { justify-content:flex-start; margin:10px 0; }
-.header-actions .action { display:inline-flex; align-items:center; }
-</style></head><body><main id="signInPanel" class="sign-in" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
-<aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button><button data-view="builders">Builders</button><button data-view="listings">Owner listings</button><button data-view="preleased">Pre-leased</button><button data-view="brokerage">Brokerage</button></nav><footer>Online lead workspace</footer></aside>
-<main id="mainContent"><header class="row workspace-header"><div><div class="eyebrow" id="clock"></div><h1 id="title" tabindex="-1">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row header-actions"><a class="action" href="https://drive.google.com/drive/my-drive?authuser=skyshreerealty%40gmail.com" target="_blank" rel="noopener noreferrer">Google Drive</a><a class="action" href="https://docs.google.com/document/d/19IYM5ZEemO_rCe7cbf3wMosZXLhHmfn_hdnvtY4v2xI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Google Docs</a><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
-<p class="status" id="loadError" role="alert"></p>
-<section id="workspaceDocuments" class="panel" aria-labelledby="workspaceDocumentsTitle">
-  <div class="row">
-    <h2 id="workspaceDocumentsTitle">Documents</h2>
-    <div class="row project-documents">
-      <a class="action" href="https://drive.google.com/drive/home" target="_blank" rel="noopener noreferrer">Open Google Drive</a>
-      <a class="action" href="https://docs.google.com/document/d/19IYM5ZEemO_rCe7cbf3wMosZXLhHmfn_hdnvtY4v2xI/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open Google Doc</a>
-    </div>
-  </div>
-</section>
+</style></head><body><main id="signInPanel" style="max-width:520px"><section class="panel"><h1>SkyShree Realty</h1><p>Sign in to access your synced leads.</p><form id="signIn" class="formgrid"><label class="wide">Email<input type="email" name="email" autocomplete="username" required></label><label class="wide">Password<input type="password" name="password" autocomplete="current-password" required></label><button class="primary">Sign in</button></form><p id="authError" class="status" role="alert"></p></section></main><div id="workspace" class="layout" hidden>
+<aside><div class="brand"><div class="mark" aria-hidden="true">SS</div><div>SkyShree Realty<small>Ahmedabad</small></div></div><nav aria-label="Workspace"><button data-view="dashboard" aria-current="page">Dashboard</button><button data-view="leads">All leads</button><button data-view="followups">Follow-ups</button><button data-view="templates">WhatsApp templates</button></nav><footer>Online lead workspace</footer></aside>
+<main><header class="row"><div><div class="eyebrow" id="clock"></div><h1 id="title">Lead dashboard</h1><p class="muted" id="subtitle">Manage your Ahmedabad enquiries, visits and deals.</p></div><div class="row"><button id="refresh" type="button">Refresh</button><button id="signOut" type="button">Sign out</button><button id="add" class="primary">+ Add lead</button></div></header>
+<p class="status" id="loadError" role="alert"></p><section class="panel row" aria-label="Backup"><div><strong>Synced across devices</strong><p class="muted">Use the same account on each device. Import an existing backup to bring your old leads into this workspace.</p><p id="backupStatus" role="status"></p></div><div class="row"><button id="export">Export backup</button><button id="import">Restore backup</button><input type="file" id="backup" accept=".json,application/json" hidden></div></section>
 <div id="metrics" class="metrics"></div>
 <section id="queue" class="panel queue"><div class="row"><h2>Needs attention</h2><button data-view="followups">View follow-ups</button></div><div id="queueList" class="queue-list"></div></section>
-<section class="panel queue" id="visitPanel" hidden><h2>Scheduled site visits</h2><div id="upcomingVisits" class="queue-list"></div></section>
-<section id="reminderPanel" class="panel" hidden><h2>Reminders due</h2><div id="reminderRows" class="queue-list"></div></section>
 <section id="pipeline" class="panel"><div class="row"><h2 id="pipelineTitle">Lead pipeline</h2><button id="compare" disabled>Compare selected</button></div><div class="filters" id="filters"><input id="search" type="search" aria-label="Search leads" placeholder="Search name, mobile, area or budget"></div><div class="table-wrap" id="records"></div></section>
 <section id="templatePanel" class="panel" hidden><div class="row"><h2>Saved templates</h2><button id="addTemplate">+ Add template</button></div><p class="notice muted">Use {name}, {area}, {type} and {broker} to personalize messages from a lead.</p><div class="templates" id="templateList"></div></section>
-<section id="builderPanel" class="panel" hidden><div class="row"><h2>Builder projects</h2><button id="addBuilder" class="primary">+ Add project</button></div><div class="templates" id="builderList"></div></section>
-<section id="listingPanel" class="panel" hidden><div class="row"><h2>Resale and rental listings</h2><button id="addListing" class="primary">+ Add listing</button></div><div id="listingRows" class="templates"></div></section>
-<section id="brokeragePanel" class="panel" hidden><h2>Commission tracker</h2><div id="brokerageRows"></div></section>
-<section id="preLeasedPanel" class="panel" hidden><h2>Pre-leased inventory</h2><p class="muted">Gross rental yield uses annual rent divided by asking price, before expenses.</p><div id="preLeasedRows" class="templates"></div></section>
-<details class="panel backup-panel" id="backupPanel">
-  <summary>Lead backups</summary>
-  <p class="muted">Export your leads and templates, or restore them from a backup.</p>
-  <div class="row"><button id="export">Export backup</button><button id="import">Restore backup</button><button id="importCsv">Import CSV</button>
-    <input type="file" id="backup" accept=".json,application/json" hidden></div>
-  <p id="backupStatus" role="status"></p>
-</details>
 </main></div>
-<dialog id="modal" aria-labelledby="modalTitle"><div class="row modal-header"><h2 id="modalTitle"></h2><button type="button" id="close">Close</button></div><div id="modalBody"></div><p class="status" id="modalError" role="alert"></p></dialog>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button type="button" id="close">Close</button></div><div id="modalBody"></div><p class="status" id="modalError" role="alert"></p></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 window.skyshreeSync = {
   url: "https://ppmtcnpsycvksghypqlq.supabase.co",
   publishableKey: "sb_publishable_nQHDXEnW_tQ9t_kxgUkU7Q_w5KjtnF5",
 };
-</script><script>window.config={"stages":["New lead","Active negotiation","Site visit","Closed deal","Lost lead"],"sources":["Instagram","WhatsApp","Facebook","Google Maps","Broker referral","CSV import"],"types":["Apartment","Bungalow / Villa","Office","Shop / Showroom","Plot / Land","Warehouse","Other"],"leadFields":[["name","Client name"],["mobile","Mobile number"],["requirement","Requirement"],["budget","Budget"],["area","Preferred area in Ahmedabad"],["type","Property type"],["source","Lead source"],["date","Next follow-up date"],["status","Status"],["broker","Assigned broker"],["notes","Notes"]],"defaults":[{"id":"intro","name":"First response","body":"Hi {name}, this is {broker} from SkyShree Realty. Thanks for your property enquiry. Is {area} still your preferred area? When can we speak about your requirements?"},{"id":"visit","name":"Schedule a site visit","body":"Hi {name}, I have a {type} option in {area} to show you. What day and time would suit you for a site visit? — {broker}, SkyShree Realty"},{"id":"review","name":"Follow up after a visit","body":"Hi {name}, thanks for visiting the property in {area}. What did you think? I can clarify the pricing or share other options if helpful. — {broker}, SkyShree Realty"}]}</script><script>(function client() {
+</script><script>window.config={"stages":["New lead","Active negotiation","Site visit","Closed deal","Lost lead"],"sources":["Instagram","WhatsApp","Facebook","Google Maps","Broker referral"],"types":["Apartment","Bungalow / Villa","Office","Shop / Showroom","Plot / Land","Warehouse","Other"],"leadFields":[["name","Client name"],["mobile","Mobile number"],["requirement","Requirement"],["budget","Budget"],["area","Preferred area in Ahmedabad"],["type","Property type"],["source","Lead source"],["date","Next follow-up date"],["status","Status"],["broker","Assigned broker"],["notes","Notes"]],"defaults":[{"id":"intro","name":"First response","body":"Hi {name}, this is {broker} from SkyShree Realty. Thanks for your property enquiry. Is {area} still your preferred area? When can we speak about your requirements?"},{"id":"visit","name":"Schedule a site visit","body":"Hi {name}, I have a {type} option in {area} to show you. What day and time would suit you for a site visit? — {broker}, SkyShree Realty"},{"id":"review","name":"Follow up after a visit","body":"Hi {name}, thanks for visiting the property in {area}. What did you think? I can clarify the pricing or share other options if helpful. — {broker}, SkyShree Realty"}]}</script><script>(function client() {
   const {stages,sources,types,leadFields,defaults} = window.config;
   const $ = id => document.getElementById(id);
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -170,7 +31,7 @@ window.skyshreeSync = {
   const due = lead => live(lead) && (!lead.date ? lead.status===stages[0] : lead.date<=today());
   const dateOrder = (a,b) => (a.date || (due(a) ? today() : "9999")).localeCompare(b.date || (due(b) ? today() : "9999"));
   const selected = new Set();
-  let leads = [], templates = [], builders = [], view = "dashboard", filterStatus = "";
+  let leads = [], templates = [], view = "dashboard", filterStatus = "";
   $("filters").insertAdjacentHTML("beforeend",select("stageFilter","All statuses",stages)+select("sourceFilter","All sources",sources)+select("typeFilter","All property types",types)+select("brokerFilter","All brokers",[])+'<button id="clearFilters">Clear</button>');
   const filterIds=["sourceFilter","typeFilter","brokerFilter"];
   const settings = window.skyshreeSync;
@@ -196,7 +57,7 @@ window.skyshreeSync = {
         lastId = rows.at(-1).id;
       }
     }
-    if(kind !== "builders" && !data.name?.trim()) throw new Error("Enter a name.");
+    if(!data.name?.trim()) throw new Error("Enter a name.");
     if(kind === "leads" && !/^(?:[6-9]\d{9}|\+[1-9]\d{7,14})$/.test(data.mobile)) throw new Error("Enter a 10-digit Indian mobile number or use + and the country code.");
     if(kind === "templates" && !data.body?.trim()) throw new Error("Enter a message.");
     const {id = crypto.randomUUID(),updated,...payload} = data;
@@ -253,7 +114,7 @@ window.skyshreeSync = {
     if(next === account && next) return;
     generation++;
     account = next;
-    leads = []; templates = []; builders = []; selected.clear();
+    leads = []; templates = []; selected.clear();
     if($("modal").open) $("modal").close();
     $("workspace").hidden = !account;
     $("signInPanel").hidden = !!account;
@@ -291,26 +152,12 @@ window.skyshreeSync = {
   }
   function render() {
     $("clock").textContent = new Date().toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",month:"long",day:"numeric"});
-    $("workspaceDocuments").hidden=$("metrics").hidden=$("queue").hidden=view!=="dashboard";
-    $("pipeline").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
-    $("builderPanel").hidden=view!=="builders";
-    $("add").hidden=["templates","builders","preleased","listings","brokerage"].includes(view);
-    $("backupPanel").hidden=view!=="dashboard";
-    if(view==="builders") renderBuilders();
-    $("listingPanel").hidden=view!=="listings";
-    $("brokeragePanel").hidden=view!=="brokerage";
-    $("reminderPanel").hidden=!["dashboard","followups"].includes(view);
-    if(view==="listings") renderListings();
-    if(view==="brokerage") renderBrokerage();
-    if(!$("reminderPanel").hidden) renderReminders();
-    $("preLeasedPanel").hidden=view!=="preleased";
-    $("visitPanel").hidden=!["dashboard","followups"].includes(view);
-    if(view==="preleased") renderPreLeased();
-    if(!$("visitPanel").hidden) renderVisits();
+    $("metrics").hidden=$("queue").hidden=view!=="dashboard";
+    $("pipeline").hidden=view==="templates";
     $("templatePanel").hidden=view!=="templates";
     for (const button of document.querySelectorAll("nav button")) button.setAttribute("aria-current",button.dataset.view===view?"page":"false");
-    $("title").textContent={dashboard:"Lead dashboard",leads:"All leads",followups:"Follow-ups",templates:"WhatsApp templates",builders:"Builders",preleased:"Pre-leased deals",listings:"Owner listings",brokerage:"Brokerage"}[view];
-    $("subtitle").textContent={dashboard:"Manage your Ahmedabad enquiries, visits and deals.",leads:"Search, filter and compare your Ahmedabad leads.",followups:"Review overdue, upcoming and unscheduled follow-ups.",templates:"Save messages you can personalize for each client.",builders:"Manage builder contacts, property details and marketing files.",preleased:"Compare asking prices, rents, lease terms and gross rental yields.",listings:"Manage resale and rental properties from owners.",brokerage:"Track commissions, partner shares and payments."}[view];
+    $("title").textContent={dashboard:"Lead dashboard",leads:"All leads",followups:"Follow-ups",templates:"WhatsApp templates"}[view];
+    $("subtitle").textContent={dashboard:"Manage your Ahmedabad enquiries, visits and deals.",leads:"Search, filter and compare your Ahmedabad leads.",followups:"Review overdue, upcoming and unscheduled follow-ups.",templates:"Save messages you can personalize for each client."}[view];
     $("pipelineTitle").textContent=view==="followups"?"Follow-up queue":"Lead pipeline";
     $("metrics").innerHTML=stages.map((stage,i)=>'<button class="metric" data-stage="'+i+'" aria-pressed="'+(filterStatus===stage)+'"><span>'+stageLabels[i]+'</span><strong>'+leads.filter(l=>l.status===stage).length+'</strong></button>').join("");
     const queue=leads.filter(due).sort(dateOrder);
@@ -321,7 +168,7 @@ window.skyshreeSync = {
     const search=$("search").value.trim().toLowerCase();
     const filtered=leads.filter(l=>(view!=="followups"||live(l))&&(!filterStatus||l.status===filterStatus)&&(! $("sourceFilter").value || l.source===$("sourceFilter").value)&&(! $("typeFilter").value||l.type===$("typeFilter").value)&&(!broker||l.broker===broker)&&[l.name,l.mobile,l.area,l.budget,l.requirement,l.broker].some(v=>v.toLowerCase().includes(search)));
     if(view==="followups") filtered.sort(dateOrder);
-    $("records").innerHTML=filtered.length?'<table role="table" aria-label="Leads"><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Compare</th><th role="columnheader" scope="col">Client</th><th role="columnheader" scope="col">Property</th><th role="columnheader" scope="col">Budget</th><th role="columnheader" scope="col">Status</th><th role="columnheader" scope="col">Follow-up</th><th role="columnheader" scope="col">Broker</th></tr></thead><tbody role="rowgroup">'+filtered.map(l=>'<tr role="row"><td role="cell" data-label="Compare"><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td role="cell" data-label="Client"><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small></td><td role="cell" data-label="Property">'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td role="cell" data-label="Budget">'+esc(l.budget||"—")+'</td><td role="cell" data-label="Status"><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td role="cell" data-label="Follow-up" class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td role="cell" data-label="Broker">'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
+    $("records").innerHTML=filtered.length?'<table><thead><tr><th scope="col">Compare</th><th scope="col">Client</th><th scope="col">Property</th><th scope="col">Budget</th><th scope="col">Status</th><th scope="col">Follow-up</th><th scope="col">Broker</th></tr></thead><tbody>'+filtered.map(l=>'<tr><td><input type="checkbox" data-select="'+esc(l.id)+'" aria-label="Compare '+esc(l.name)+'" '+(selected.has(l.id)?"checked":"")+'></td><td><button class="link" data-lead="'+esc(l.id)+'">'+esc(l.name)+'</button><small>'+esc(l.mobile)+' · '+esc(l.source)+'</small></td><td>'+esc(l.type)+'<small>'+esc(l.area)+'</small></td><td>'+esc(l.budget||"—")+'</td><td><span class="badge s'+stages.indexOf(l.status)+'">'+esc(l.status)+'</span></td><td class="nowrap '+(due(l)?"attention":"")+'">'+dateText(l.date)+(due(l)&&l.date?"<small>"+(l.date===today()?"Due today":"Overdue")+"</small>":"")+'</td><td>'+esc(l.broker||"Unassigned")+'</td></tr>').join("")+'</tbody></table>':'<p class="empty">'+(leads.length?"No leads match this view.":"No leads yet. Add an enquiry to start your pipeline.")+'</p>';
     $("templateList").innerHTML=allTemplates().map(t=>'<article><div class="row"><h3>'+esc(t.name)+'</h3><button data-template="'+esc(t.id)+'">Edit</button></div><p class="muted">'+esc(t.body)+'</p></article>').join("");
     compareLabel();
   }
@@ -334,11 +181,10 @@ window.skyshreeSync = {
     $("modalError").textContent="";
     if(!$("modal").open) $("modal").showModal();
   }
-  const ahmedabadAreas = ["Thaltej","Bodakdev","Sindhu Bhavan Road","SG Highway","Prahlad Nagar","Satellite","South Bopal","Shela","Shilaj","Gota","Science City","Navrangpura","Ambli","Bopal"];
   function leadForm(lead={}) {
     const states={status:stages,source:sources,type:types};
     const placeholders={budget:"e.g. ₹75 lakh–₹1 crore",area:"e.g. Thaltej, Bodakdev, SG Highway",mobile:"e.g. +91 98765 43210",requirement:"e.g. Buy a 3 BHK with covered parking"};
-    const areas='<datalist id="areas">'+ahmedabadAreas.map(a=>'<option value="'+a+'"></option>').join("")+'</datalist>';
+    const areas='<datalist id="areas">'+["Thaltej","Bodakdev","Sindhu Bhavan Road","SG Highway","Prahlad Nagar","Satellite","South Bopal","Shela","Shilaj","Gota","Science City","Navrangpura","Ambli","Bopal"].map(a=>'<option value="'+a+'"></option>').join("")+'</datalist>';
     const fields=leadFields.map(([key,label])=>{
       const value=lead[key]||"";
       const list=states[key];
@@ -349,17 +195,9 @@ window.skyshreeSync = {
       else control='<input name="'+key+'" type="'+({date:"date",mobile:"tel"}[key]||"text")+'" value="'+esc(value)+'" placeholder="'+esc(placeholders[key])+'" maxlength="240"'+required+(key==="area"?' list="areas"':'')+'>';
       return '<label class="'+(["notes","requirement"].includes(key)?"wide":"")+'">'+label+control+'</label>';
     }).join("");
-    dialog(lead.id?"Edit lead":"Add lead",'<form id="editor"><div class="formgrid">'+fields+areas+'<label>Last contacted<input name="lastContact" type="date" value="'+esc(lead.lastContact)+'" max="'+today()+'"></label></div><div class="row"><button class="primary" type="submit">Save lead</button>'+(lead.id?'<button type="button" id="message">WhatsApp message</button><button type="button" id="matches">Matching properties</button><button type="button" id="visits">Site visits</button><button type="button" id="leadReminders">Reminders</button><button type="button" id="leadActivity">Activity</button><button type="button" id="leadCommission">Brokerage</button><button type="button" id="contacted">Set last contacted to today</button>':'')+'</div></form>');
+    dialog(lead.id?"Edit lead":"Add lead",'<form id="editor"><div class="formgrid">'+fields+areas+'<label>Last contacted<input name="lastContact" type="date" value="'+esc(lead.lastContact)+'" max="'+today()+'"></label></div><div class="row"><button class="primary" type="submit">Save lead</button>'+(lead.id?'<button type="button" id="message">WhatsApp message</button><button type="button" id="contacted">Set last contacted to today</button>':'')+'</div></form>');
     if(lead.id) {
       $("message").onclick=()=>messageForm(lead);
-      $("matches").onclick=()=>showMatches(lead).catch(error=>{
-        const loading=$("matchLoading");
-        if(loading) loading.textContent=error.message;
-      });
-      $("visits").onclick=()=>showVisits(lead);
-      $("leadReminders").onclick=()=>leadTool(lead,"reminders");
-      $("leadActivity").onclick=()=>leadTool(lead,"activity");
-      $("leadCommission").onclick=()=>leadTool(lead,"commission");
       $("contacted").onclick=()=>{$("editor").elements.lastContact.value=today();};
     }
     bindSave("leads",lead,(data)=>{
@@ -376,7 +214,7 @@ window.skyshreeSync = {
       button.disabled=true;
       $("modalError").textContent="";
       try {
-        const saved=await api(table,transform({...record,...Object.fromEntries(new FormData(form))}));
+        const saved=await api(table,transform({...Object.fromEntries(new FormData(form)),id:record.id,updated:record.updated}));
         if(table==="leads") leads=[saved,...leads.filter(l=>l.id!==saved.id)];
         else templates=[saved,...templates.filter(t=>t.id!==saved.id)];
         if($("editor")===form) $("modal").close();
@@ -412,33 +250,14 @@ window.skyshreeSync = {
   }
   function showCompare() {
     const rows=leads.filter(l=>selected.has(l.id));
-    dialog("Compare leads",'<div class="table-wrap compare-table" tabindex="0" role="region" aria-label="Lead comparison"><table><thead><tr><th>Field</th>'+rows.map(l=>'<th>'+esc(l.name)+'</th>').join("")+'</tr></thead><tbody>'+leadFields.slice(1).map(([key,label])=>'<tr><th scope="row">'+label+'</th>'+rows.map(l=>'<td>'+esc(key==="date"?dateText(l.date):l[key]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>');
+    dialog("Compare leads",'<div class="table-wrap"><table><thead><tr><th>Field</th>'+rows.map(l=>'<th>'+esc(l.name)+'</th>').join("")+'</tr></thead><tbody>'+leadFields.slice(1).map(([key,label])=>'<tr><th scope="row">'+label+'</th>'+rows.map(l=>'<td>'+esc(key==="date"?dateText(l.date):l[key]||"—")+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>');
   }
   document.addEventListener("click", e=>{
     const button=e.target.closest("button");
     if(!button) return;
-    if(button.dataset.view) {
-      view=button.dataset.view;
-      filterStatus="";
-      render();
-      $("title").focus();
-      $("mainContent").scrollIntoView({block:"start"});
-      if(["builders","preleased","listings"].includes(view)) load();
-    }
+    if(button.dataset.view) { view=button.dataset.view;filterStatus="";render(); }
     if(button.dataset.stage!==undefined) { const stage=stages[Number(button.dataset.stage)];filterStatus=filterStatus===stage?"":stage;render(); }
     if(button.dataset.lead) leadForm(leads.find(l=>l.id===button.dataset.lead));
-    if(button.dataset.inventory) {
-      const project=builders.find(item=>item.id===button.dataset.inventory);
-      if(project) showInventory(project);
-    }
-    if(button.dataset.visitLead) {
-      const lead=leads.find(item=>item.id===button.dataset.visitLead);
-      if(lead) showVisits(lead);
-    }
-    if(button.dataset.reminder || button.dataset.commission) {
-      const lead=leads.find(item=>item.id===(button.dataset.reminder || button.dataset.commission));
-      if(lead) leadTool(lead,button.dataset.reminder ? "reminders" : "commission");
-    }
     if(button.dataset.template) templateForm(allTemplates().find(t=>t.id===button.dataset.template));
   });
   $("records").addEventListener("change",e=>{
@@ -472,787 +291,6 @@ window.skyshreeSync = {
       $("loadError").textContent = error.message;
     }
     render();
-    if(["builders","preleased","listings"].includes(view)) await loadBuilders(account, request);
-  }
-  async function loadBuilders(owner, request) {
-    try {
-      const records = await api("builders");
-      if(account !== owner || request !== generation) return;
-      builders = records;
-      render();
-    } catch(error) {
-      if(account === owner && request === generation && ["builders","preleased","listings"].includes(view)) $("loadError").textContent = error.message;
-    }
-  }
-  const propertyTypes = ["Commercial", "Residential", "Land", "Plotting"];
-  const sizes = ["sq.ft", "sq.yard", "sq.m", "acre", "hectare", "bigha", "gunta"];
-  const configurations = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK", "6+ BHK"];
-  const projectBucket = "skyshree-project-files";
-
-  function projectSizeText(project) {
-    if(project.type==="Commercial" && (project.minSize || project.maxSize)) {
-      const {minSize,maxSize,unit}=project;
-      const range=minSize && maxSize ? minSize+"–"+maxSize : minSize ? "From "+minSize : "Up to "+maxSize;
-      return [range,unit].filter(Boolean).join(" ");
-    }
-    return [project.size,project.unit].filter(Boolean).join(" ");
-  }
-
-  function floorInput(value = "") {
-    return '<div class="builder-floor"><label>Floor<input name="commercialFloor" value="' +
-      esc(value) + '" placeholder="e.g. Ground, 1st, Basement" maxlength="60"></label>' +
-      '<button type="button" data-remove-floor>Remove</button></div>';
-  }
-
-  function googleProjectUrl(value, kind) {
-    if(!value) return "";
-    try {
-      const url=new URL(value);
-      if(url.protocol!=="https:" || url.username || url.password || url.port) return "";
-      if(kind==="drive" && url.hostname!=="drive.google.com") return "";
-      if(kind==="sheet" && (url.hostname!=="docs.google.com" || !url.pathname.startsWith("/spreadsheets/"))) return "";
-      return url.href;
-    } catch { return ""; }
-  }
-
-  function projectDocumentLinks(project) {
-    const links=[["drive",project.driveUrl,"Open Drive"],["sheet",project.sheetUrl,"Open Sheet"]]
-      .map(([kind,value,label])=>{
-        const url=googleProjectUrl(value,kind);
-        return url ? '<a class="action" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+label+'</a>' : "";
-      }).filter(Boolean);
-    return links.length ? '<div class="row project-documents">'+links.join("")+'</div>' : "";
-  }
-
-  function renderBuilders() {
-    const projects=builders.filter(project=>!project.listingMode);
-    $("builderList").innerHTML = projects.length ? projects.map(project => {
-      const details = [project.type, project.bhk?.join(", "), projectSizeText(project), project.location, project.type==="Commercial" && project.floors?.length ? "Floors: "+project.floors.join(", ") : ""];
-      return '<article><div class="row"><h3>' + esc(project.name || project.company || "Untitled project") +
-        '</h3><button data-builder="' + esc(project.id) + '">View / edit</button><button data-inventory="' + esc(project.id) + '">Inventory</button></div><p>' +
-        esc(project.company) + '</p><p class="muted">' + esc(details.filter(Boolean).join(" · ")) +
-        '</p><p>' + esc(project.salesTeam || '') + (project.salesTeam && project.phone ? ' · ' : '') +
-        (project.phone ? '<a href="tel:' + esc(project.phone) + '">' + esc(project.phone) + '</a>' : '') + '</p>' + projectDocumentLinks(project) + '</article>';
-    }).join("") : '<p class="empty">No builder projects yet.</p>';
-  }
-
-  function builderForm(project = {}) {
-    const brochures = project.brochures ?? (project.brochure ? [project.brochure] : []);
-    const photos = project.photos ?? [];
-    const attachments = [...brochures, ...photos];
-    const field = (name, label, type = "text") =>
-      '<label>' + label + '<input name="' + name + '" type="' + type +
-      '" value="' + esc(project[name] ?? "") + '"' +
-      (type === "number" ? ' min="0.01" step="any"' : "") + '></label>';
-    const choices = (name, label, values) =>
-      '<label>' + label + '<select name="' + name + '"><option value="">Select</option>' +
-      options(values, project[name]) + '</select></label>';
-    const customLocation = Boolean(project.location && !ahmedabadAreas.includes(project.location));
-    const locationField = '<div><label>Location<select name="areaChoice"><option value="">Select area</option>' +
-      options(ahmedabadAreas, project.location) + '<option value="__other"' +
-      (customLocation ? ' selected' : '') + '>Other area</option></select></label>' +
-      '<label id="customBuilderArea" hidden>Area name<input name="customArea" value="' +
-      esc(customLocation ? project.location : "") + '"></label></div>';
-    const isListing=Boolean(project.listingMode);
-    dialog(isListing ? (project.id ? "Edit owner listing" : "Add owner listing") : (project.id ? "Edit builder project" : "Add builder project"),
-      '<form id="builderEditor"><div class="formgrid">' +
-      field("name", isListing ? "Listing / property name" : "Building / project name") +
-      (isListing ? selectField("listingMode","Listing type",listingModes,project.listingMode) : field("company", "Builder / company name")) +
-      field("salesTeam", isListing ? "Owner name" : "Sales team / contact name") + field("phone", "Contact number", "tel") +
-      (isListing ? selectField("listingStatus","Availability",["Available","On hold","Booked","Sold","Rented"],project.listingStatus) +
-        field("asking","Asking price (₹)","number") + field("monthlyRent","Monthly rent (₹)","number") +
-        field("deposit","Deposit (₹)","number") + field("furnishing","Furnishing") : "") +
-      locationField + choices("type", "Property type", propertyTypes) +
-      field("driveUrl", "Google Drive folder or file link", "url") +
-      field("sheetUrl", "Google Sheets link", "url") +
-      '<div class="builder-size wide"><div id="builderSingleSize">' + field("size", "Property size", "number") +
-      '</div><div id="builderRange" hidden>' + field("minSize", "Minimum size", "number") +
-      field("maxSize", "Maximum size", "number") +
-      '</div><div id="builderSizeUnit" hidden>' + choices("unit", "Unit", sizes) + '</div></div>' +
-      '</div>' + projectDocumentLinks(project) + '<fieldset id="builderFloors" hidden><legend>Commercial floors</legend><div id="builderFloorRows">' +
-      (project.floors ?? []).map(floorInput).join("") +
-      '</div><button id="addBuilderFloor" type="button">+ Add floor</button></fieldset><fieldset id="builderBhk" hidden><legend>Residential configurations</legend>' +
-      configurations.map(unit => '<label><input type="checkbox" name="bhk" value="' + unit + '"' +
-        (project.bhk?.includes(unit) ? ' checked' : '') + '> ' + unit + '</label>').join("") +
-      '</fieldset><div class="formgrid">' +
-      '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
-      '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
-      '<p class="muted">Up to 20 MB per file. You can select multiple PDFs and photos. New files are added to this project.</p>' +
-      (attachments.length ? '<p>Saved files</p><div class="row">' + attachments.map((file, index) =>
-        '<button type="button" data-attachment="' + index + '">' + esc(file.name) + '</button>').join("") + '</div>' : '') +
-      '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div></form>');
-    const form = $("builderEditor");
-    const area = form.elements.areaChoice;
-    const refreshArea = () => { $("customBuilderArea").hidden = area.value !== "__other"; };
-    refreshArea();
-    area.onchange = refreshArea;
-    const type = form.elements.type;
-    const {size,minSize,maxSize,unit}=form.elements;
-    const refreshSizeUnit = () => {
-      const hasSize = type.value==="Commercial" && !isListing ? minSize.value || maxSize.value || size.value : size.value;
-      $("builderSizeUnit").hidden = !hasSize && !unit.value;
-    };
-    const refreshPropertyType = () => {
-      const commercial=type.value==="Commercial" && !isListing;
-      $("builderBhk").hidden=type.value!=="Residential";
-      $("builderSingleSize").hidden=commercial;
-      $("builderRange").hidden=!commercial;
-      $("builderFloors").hidden=!commercial;
-      size.disabled=commercial;
-      minSize.disabled=maxSize.disabled=!commercial;
-      refreshSizeUnit();
-    };
-    if(project.type==="Commercial" && project.size && !project.minSize && !project.maxSize) {
-      minSize.value=maxSize.value=project.size;
-    }
-    type.onchange=refreshPropertyType;
-    [size,minSize,maxSize].forEach(input=>{input.oninput=refreshSizeUnit;});
-    unit.onchange=refreshSizeUnit;
-    $("addBuilderFloor").onclick=()=>{
-      const rows=$("builderFloorRows");
-      rows.insertAdjacentHTML("beforeend",floorInput());
-      rows.lastElementChild.querySelector("input").focus();
-    };
-    $("builderFloorRows").onclick=event=>{
-      const row=event.target.closest("[data-remove-floor]")?.closest(".builder-floor");
-      if(row) { row.remove(); $("addBuilderFloor").focus(); }
-    };
-    refreshPropertyType();
-    form.querySelectorAll("[data-attachment]").forEach(button => {
-      button.onclick = async () => {
-        button.disabled = true;
-        $("modalError").textContent = "";
-        try {
-          const file = attachments[Number(button.dataset.attachment)];
-          const {data, error} = await cloud.storage.from(projectBucket).download(file.path);
-          if(error) throw error;
-          const url = URL.createObjectURL(data);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = file.name;
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch(error) {
-          if($("builderEditor") === form) $("modalError").textContent = error.message;
-        } finally { button.disabled = false; }
-      };
-    });
-    form.onsubmit = async event => {
-      event.preventDefault();
-      const owner = account;
-      const submit = form.querySelector('[type="submit"]');
-      const values = new FormData(form);
-      const id = project.id ?? crypto.randomUUID();
-      const pdfs = [...form.elements.brochures.files];
-      const images = [...form.elements.photos.files];
-      const uploads = [...pdfs, ...images];
-      const bhk = type.value === "Residential" ? values.getAll("bhk") : [];
-      const phone = values.get("phone").trim().replace(/[\s()-]/g, "");
-      const details = Object.fromEntries(["name", "company", "salesTeam", "type", "size", "unit", "driveUrl", "sheetUrl"]
-        .map(key => [key, (values.get(key) ?? "").trim()]));
-      if(isListing) for(const key of ["listingMode","listingStatus","asking","monthlyRent","deposit","furnishing"]) {
-        details[key]=(values.get(key) ?? "").trim();
-      }
-      const isCommercial=details.type==="Commercial";
-      const floors=isCommercial ? [...new Set(values.getAll("commercialFloor").map(floor=>floor.trim()).filter(Boolean))] : [];
-      const minSize=values.get("minSize") ?? "";
-      const maxSize=values.get("maxSize") ?? "";
-      $("modalError").textContent = "";
-      submit.disabled = true;
-      details.location = area.value === "__other" ? values.get("customArea").trim() : area.value;
-      submit.textContent = "Saving…";
-      const uploaded = [];
-      let savingRecord = false;
-      try {
-        for(const [key,kind,label] of [["driveUrl","drive","Google Drive"],["sheetUrl","sheet","Google Sheets"]]) {
-          if(!details[key]) continue;
-          const url=googleProjectUrl(details[key],kind);
-          if(!url) throw new Error("Enter a valid "+label+" link.");
-          details[key]=url;
-        }
-        if(isCommercial && minSize && maxSize && Number(minSize)>Number(maxSize)) {
-          throw new Error("Maximum size must be at least the minimum size.");
-        }
-        if(!Object.values(details).some(Boolean) && !phone && !bhk.length && !uploads.length && !attachments.length) {
-          throw new Error("Enter any project detail or attach a file.");
-        }
-        if(phone && !/^\+?\d{7,15}$/.test(phone)) throw new Error("Enter a valid sales contact number.");
-        if(pdfs.some(file => file.type !== "application/pdf" && (file.type || !/\.pdf$/i.test(file.name)))) throw new Error("Choose PDF brochures.");
-        if(images.some(file => !/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type))) throw new Error("Choose JPG, PNG, WebP, GIF or AVIF photos.");
-        if(uploads.some(file => !file.size || file.size > 20 * 1024 * 1024)) throw new Error("Each attachment must be between 1 byte and 20 MB.");
-        for(const [index, file] of uploads.entries()) {
-          if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
-          const path = owner + "/" + id + "/" + crypto.randomUUID();
-          const {error} = await cloud.storage.from(projectBucket).upload(path, file, {contentType:index < pdfs.length ? "application/pdf" : file.type});
-          if(error) throw error;
-          uploaded.push({name:file.name,path});
-        }
-        if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
-        savingRecord = true;
-        const saved = await api("builders", {...project, ...details, phone, bhk, id, minSize, maxSize, floors,
-          brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:[...photos, ...uploaded.slice(pdfs.length)]});
-        if(account !== owner) return;
-        builders = [saved, ...builders.filter(item => item.id !== saved.id)];
-        if($("builderEditor") === form) $("modal").close();
-        render();
-      } catch(error) {
-        if(!savingRecord && uploaded.length && account === owner) {
-          await cloud.storage.from(projectBucket).remove(uploaded.map(file => file.path)).catch(() => {});
-        }
-        if($("builderEditor") === form) $("modalError").textContent = error.message;
-      } finally {
-        submit.disabled = false;
-        submit.textContent = "Save project";
-      }
-    };
-  }
-  $("addBuilder").onclick = () => builderForm();
-  $("builderList").onclick = event => {
-    const id = event.target.closest("[data-builder]")?.dataset.builder;
-    if(id) builderForm(builders.find(project => project.id === id));
-  };
-  const unitStates = ["Available", "On hold", "Booked"];
-  const visitStates = ["Scheduled", "Completed", "Cancelled"];
-  const inr = new Intl.NumberFormat("en-IN", {style:"currency",currency:"INR",maximumFractionDigits:0});
-  const projectName = project => project.name || project.company || "Untitled project";
-  const price = value => Number(value) > 0 ? inr.format(Number(value)) : "Price on request";
-  const yieldRate = unit => Number(unit.price) > 0 && Number(unit.rent) > 0
-    ? (1200 * Number(unit.rent) / Number(unit.price)).toFixed(2) + "%" : "";
-  const mapLink = query => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
-  const inputField = (name, label, value = "", attributes = "") =>
-    '<label>' + label + '<input name="' + name + '" value="' + esc(value) + '" ' + attributes + '></label>';
-  const selectField = (name, label, values, current = "", blank = false) =>
-    '<label>' + label + '<select name="' + name + '">' +
-    (blank ? '<option value="">Any</option>' : "") + options(values,current) + '</select></label>';
-  const formValues = form => Object.fromEntries([...new FormData(form)].map(([key,value])=>[key,value.trim()]));
-  const unitAreaText = unit => {
-    if(unit.superBuiltUpArea) return unit.superBuiltUpArea + " " + (unit.areaUnit || "sq.ft") + " super built-up";
-    return unit.area ? unit.area + " sq.ft carpet" : "";
-  };
-  const unitLabel = unit => [unit.name, unit.bhk, unitAreaText(unit), unit.floor && "Floor " + unit.floor].filter(Boolean).join(" · ");
-  const unitKey = (project,unit) => project.id + "/" + unit.id;
-  const inventoryRows = () => builders.flatMap(project =>
-    (project.listingMode ? [listingUnit(project)] : (project.units ?? [])).map(unit => ({project,unit})));
-
-  function replaceRecord(kind, saved) {
-    if(kind==="builders") builders=[saved,...builders.filter(item=>item.id!==saved.id)];
-    else leads=[saved,...leads.filter(item=>item.id!==saved.id)];
-    render();
-  }
-
-  function bindFeatureForm(form, action) {
-    form.onsubmit=async event=>{
-      event.preventDefault();
-      const submit=event.submitter ?? form.querySelector('button[type="submit"]');
-      if(submit) submit.disabled=true;
-      $("modalError").textContent="";
-      try { await action(formValues(form)); }
-      catch(error) { if(form.isConnected) $("modalError").textContent=error.message; }
-      finally { if(submit) submit.disabled=false; }
-    };
-  }
-
-  function commercialInventoryDetails(project) {
-    if(project.type!=="Commercial") return "";
-    const size=projectSizeText(project);
-    const floors=project.floors ?? [];
-    if(!size && !floors.length) return "";
-    return '<div class="notice muted">' +
-      (size ? '<p><strong>Project size</strong> · ' + esc(size) + '</p>' : '') +
-      (floors.length ? '<p><strong>Project floors</strong> · ' + esc(floors.join(", ")) + '</p>' : '') +
-      '</div>';
-  }
-
-  function unitEditor(project, unit = {}) {
-    const floorOptions=project.type==="Commercial" ? project.floors ?? [] : [];
-    dialog(unit.id ? "Edit unit" : "Add unit", commercialInventoryDetails(project) + '<form id="featureForm"><div class="formgrid">' +
-      inputField("name","Unit number / name",unit.name,"required maxlength=100") +
-      selectField("status","Availability",unitStates,unit.status) +
-      selectField("bhk","Configuration",configurations,unit.bhk,true) +
-      '<div class="builder-size wide">' +
-      inputField("superBuiltUpArea","Super built-up area",unit.superBuiltUpArea,'type="number" min="0.01" step="any"') +
-      selectField("areaUnit","Unit",sizes,unit.areaUnit || "sq.ft") + '</div>' +
-      inputField("floor","Floor",unit.floor,floorOptions.length ? 'maxlength="60" list="inventoryFloorOptions"' : 'maxlength="60"') +
-      (floorOptions.length ? '<datalist id="inventoryFloorOptions">' + options(floorOptions) + '</datalist>' : '') +
-      inputField("price","Asking price (₹)",unit.price,'type="number" min="1" step="1"') +
-      inputField("rent","Monthly rent (₹)",unit.rent,'type="number" min="1" step="1"') +
-      inputField("leaseExpiry","Lease expiry",unit.leaseExpiry,'type="date"') +
-      inputField("lockIn","Lock-in ends",unit.lockIn,'type="date"') +
-      inputField("lastVerified","Availability last verified",unit.lastVerified,'type="date" max="'+today()+'"') +
-      '</div><div class="row"><button class="primary" type="submit">Save unit</button><button type="button" id="inventoryBack">Back</button></div></form>');
-    $("inventoryBack").onclick=()=>showInventory(project);
-    const form=$("featureForm");
-    bindFeatureForm(form,async values=>{
-      if(!values.name) throw new Error("Enter a unit name.");
-      const next={...unit,...values,areaUnit:values.superBuiltUpArea ? values.areaUnit : "",id:unit.id ?? crypto.randomUUID()};
-      const owner=account;
-      const saved=await api("builders",{...project,units:[...(project.units ?? []).filter(item=>item.id!==next.id),next]});
-      if(account!==owner) return;
-      replaceRecord("builders",saved);
-      if($("featureForm")===form && $("modal").open) showInventory(saved);
-    });
-  }
-
-  function showInventory(project) {
-    const units=project.units ?? [];
-    dialog(projectName(project) + " · Inventory",commercialInventoryDetails(project) + projectDocumentLinks(project) + '<div class="row"><button id="newUnit" class="primary">+ Add unit</button><button id="projectBack">Back to project</button></div>' +
-      '<div id="inventoryUnits" class="templates">' + (units.length ? units.map(unit=>
-        '<article><h3>' + esc(unitLabel(unit)) + '</h3><p>' + esc(unit.status) + ' · ' + esc(price(unit.price)) + '</p>' +
-        (yieldRate(unit) ? '<p>Gross yield ' + yieldRate(unit) + ' · Rent ' + price(unit.rent) + '/month</p>' : '') +
-        '<p class="muted">'+esc(verificationText(unit))+'</p><button data-unit="' + esc(unit.id) + '">Edit unit</button></article>').join("") : '<p class="empty">Add a unit to make this project available for lead matching.</p>') + '</div>');
-    $("newUnit").onclick=()=>unitEditor(project);
-    $("projectBack").onclick=()=>builderForm(project);
-    $("inventoryUnits").onclick=event=>{
-      const unit=units.find(item=>item.id===event.target.closest("[data-unit]")?.dataset.unit);
-      if(unit) unitEditor(project,unit);
-    };
-  }
-
-  function budgetLimit(text = "") {
-    const cleaned=String(text).toLowerCase().replace(/,/g,"");
-    const numbers=[...cleaned.matchAll(/(\d+(?:\.\d+)?)\s*(crores?|cr\b|lakhs?|lacs?|l\b|k\b)?/g)];
-    if(!numbers.length) return "";
-    const factor=unit=> /^c/.test(unit) ? 1e7 : /^l/.test(unit) ? 1e5 : unit==="k" ? 1000 : 1;
-    const values=numbers.map((match,index)=>{
-      const suffix=match[2] ?? ((numbers[index+1]?.[2] && Number(match[1]) < 1000) ? numbers[index+1][2] : "");
-      return Number(match[1])*factor(suffix);
-    });
-    return Math.max(...values) || "";
-  }
-
-  const normalize = value => String(value ?? "").trim().toLowerCase().replace(/\s+/g," ");
-  const leadBhk = lead => {
-    const text=(lead.requirement ?? "") + " " + (lead.notes ?? "");
-    const rooms=text.match(/\b(\d+)\s*(?:\+\s*)?bhk\b/i);
-    if(rooms) return Number(rooms[1])>=6 ? "6+ BHK" : rooms[1] + " BHK";
-    return /\bstudio\b/i.test(text) ? "Studio" : "";
-  };
-  const leadPropertyType = lead => ({
-    Apartment:"Residential","Bungalow / Villa":"Residential",Office:"Commercial",
-    "Shop / Showroom":"Commercial",Warehouse:"Commercial"
-  })[lead.type] ?? "";
-
-  async function showMatches(lead) {
-    dialog("Matching properties",'<p id="matchLoading" role="status">Loading inventory…</p>');
-    const loading=$("matchLoading");
-    const owner=account;
-    const list=await api("builders");
-    if(account!==owner || $("matchLoading")!==loading || !$("modal").open) return;
-    builders=list;
-    const picked=new Set(lead.shortlist ?? []);
-    const rows=inventoryRows();
-    dialog("Matching properties · " + lead.name,'<form id="featureForm"><div class="formgrid">' +
-      inputField("area","Preferred area",lead.area) +
-      selectField("deal","Looking for",["Buy","Rent"],/\b(rent|rental|lease)\b/i.test(lead.requirement ?? "") ? "Rent" : "Buy") +
-      inputField("budget","Maximum budget (₹)",budgetLimit(lead.budget),'type="number" min="1" step="1"') +
-      selectField("bhk","Configuration",configurations,leadBhk(lead),true) +
-      selectField("type","Property type",propertyTypes,leadPropertyType(lead),true) +
-      '</div><div id="matchRows" class="templates"></div><p id="matchCount" class="notice" role="status"></p>' +
-      '<div class="row"><button class="primary" type="submit">Save shortlist</button><button type="button" id="shareShortlist">WhatsApp property sheet</button><button type="button" id="matchBack">Back to lead</button></div></form>');
-    const form=$("featureForm");
-    const display=()=>{
-      const values=formValues(form);
-      const matches=rows.filter(({project,unit})=>picked.has(unitKey(project,unit)) ||
-        (unit.status==="Available" && (!values.area || normalize(project.location).includes(normalize(values.area))) &&
-          (!values.budget || (Number(values.deal==="Rent" ? unit.rent : unit.price)>0 && Number(values.deal==="Rent" ? unit.rent : unit.price)<=Number(values.budget))) &&
-          (!values.bhk || (project.listingMode ? project.bhk?.includes(values.bhk) : unit.bhk===values.bhk)) &&
-          (values.deal==="Rent" ? project.listingMode==="Rental" : project.listingMode!=="Rental") &&
-          (!values.type || project.type===values.type)));
-      $("matchRows").innerHTML=matches.length ? matches.map(({project,unit})=>
-        '<article><label><input type="checkbox" data-match="' + esc(unitKey(project,unit)) + '"' +
-        (picked.has(unitKey(project,unit)) ? " checked" : "") + '>' +
-        esc(projectName(project) + " · " + unitLabel(unit)) + '</label><p>' +
-        esc([project.location,listingAsk({project,unit}),project.furnishing,unit.status].filter(Boolean).join(" · ")) + '</p></article>').join("") :
-        '<p class="empty">No available units match these filters. Adjust the filters or add units under Builders.</p>';
-      $("matchCount").textContent=picked.size + " shortlisted";
-      $("shareShortlist").disabled=!rows.some(({project,unit})=>unit.status==="Available"&&picked.has(unitKey(project,unit)));
-    };
-    form.oninput=event=>{
-      const key=event.target.dataset.match;
-      if(key) {
-        if(event.target.checked) picked.add(key);
-        else picked.delete(key);
-        $("matchCount").textContent=picked.size + " shortlisted";
-        $("shareShortlist").disabled=!rows.some(({project,unit})=>unit.status==="Available"&&picked.has(unitKey(project,unit)));
-      } else display();
-    };
-    $("matchBack").onclick=()=>leadForm(lead);
-    $("shareShortlist").onclick=()=>propertySheet(lead,rows.filter(({project,unit})=>unit.status==="Available"&&picked.has(unitKey(project,unit))));
-    bindFeatureForm(form,async ()=>{
-      const saved=await api("leads",{...lead,shortlist:[...picked]});
-      if(account!==owner) return;
-      replaceRecord("leads",saved);
-      if($("featureForm")===form) leadForm(saved);
-    });
-    display();
-  }
-
-  function propertySheet(lead, rows) {
-    const message=["Hi " + lead.name + ", here are the shortlisted properties from SkyShree Realty.",
-      ...rows.map(({project,unit})=>[projectName(project),unitLabel(unit),project.location,listingAsk({project,unit}),project.furnishing,
-        project.location && mapLink([project.name,project.location,"Ahmedabad"].filter(Boolean).join(", "))].filter(Boolean).join("\n")),
-      "Let me know which property you would like to visit."].join("\n\n");
-    dialog("WhatsApp property sheet",'<label>Message<textarea id="sheetText" rows="10">' + esc(message) +
-      '</textarea></label><div class="row linkbar"><a class="action primary" id="sheetWhatsApp" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>' +
-      '<button id="sheetPhotos">Download project photos</button><button id="sheetPdf">Branded PDF</button><button id="sheetBack">Back to lead</button></div>'+
-      '<label class="linkbar"><span><input type="checkbox" id="sheetContacts"> Include owner / builder contact in PDF</span></label>');
-    $("sheetPdf").onclick=()=>printShortlist(lead,rows,$("sheetContacts").checked,$("sheetPdf"));
-    const number=lead.mobile.startsWith("+") ? lead.mobile.slice(1) : "91"+lead.mobile;
-    const refresh=()=>$("sheetWhatsApp").href="https://wa.me/"+number+"?text="+encodeURIComponent($("sheetText").value);
-    $("sheetText").oninput=refresh;
-    $("sheetBack").onclick=()=>leadForm(lead);
-    refresh();
-    const files=[...new Map(rows.flatMap(({project})=>project.photos ?? []).map(photo=>[photo.path,photo])).values()];
-    $("sheetPhotos").hidden=!files.length;
-    $("sheetPhotos").onclick=async ()=>{
-      const button=$("sheetPhotos");
-      button.disabled=true;
-      try {
-        for(const photo of files) {
-          const {data,error}=await cloud.storage.from(projectBucket).download(photo.path);
-          if(error) throw error;
-          downloadBlob(data,photo.name);
-        }
-        if(button.isConnected) $("modalError").textContent="Attach the downloaded photos in WhatsApp.";
-      } catch(error) {
-        if(button.isConnected) $("modalError").textContent=error.message;
-      } finally { button.disabled=false; }
-    };
-  }
-
-  function downloadBlob(blob, name) {
-    const url=URL.createObjectURL(blob);
-    const link=document.createElement("a");
-    link.href=url;
-    link.download=name;
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  }
-
-  function showVisits(lead) {
-    const visits=lead.visits ?? [];
-    dialog("Site visits · " + lead.name,'<div class="row"><button id="addVisit" class="primary">+ Schedule visit</button><button id="visitBack">Back to lead</button></div>' +
-      '<div id="visitRows" class="templates">' + (visits.length ? visits.map(visit=>
-        '<article><h3>' + esc(dateText(visit.date) + " · " + visit.time) + '</h3><p>' + esc(visit.place) +
-        '</p><p>' + esc(visit.status + (visit.feedback ? " · " + visit.feedback : "")) +
-        '</p><button data-visit="' + esc(visit.id) + '">Edit visit</button></article>').join("") : '<p class="empty">No visits scheduled.</p>') + '</div>');
-    $("addVisit").onclick=()=>visitEditor(lead);
-    $("visitBack").onclick=()=>leadForm(lead);
-    $("visitRows").onclick=event=>{
-      const visit=visits.find(item=>item.id===event.target.closest("[data-visit]")?.dataset.visit);
-      if(visit) visitEditor(lead,visit);
-    };
-  }
-
-  function visitEditor(lead, visit = {}) {
-    dialog(visit.id ? "Edit site visit" : "Schedule site visit",'<form id="featureForm"><div class="formgrid">' +
-      inputField("date","Visit date",visit.date,'type="date" required') +
-      inputField("time","Visit time (IST)",visit.time,'type="time" required') +
-      inputField("place","Property / meeting point",visit.place,'required maxlength=240') +
-      selectField("status","Visit status",visitStates,visit.status) +
-      inputField("followup","Next follow-up",visit.followup ?? lead.date,'type="date"') +
-      '<label class="wide">Client feedback<textarea name="feedback" maxlength="4000">' + esc(visit.feedback) + '</textarea></label>' +
-      '</div><div class="row"><button type="submit" class="primary">Save visit</button><button type="button" id="visitEditorBack">Back</button></div></form>');
-    $("visitEditorBack").onclick=()=>showVisits(lead);
-    const owner=account;
-    const form=$("featureForm");
-    bindFeatureForm(form,async values=>{
-      if(!values.place) throw new Error("Enter the meeting point.");
-      const next={...values,id:visit.id ?? crypto.randomUUID()};
-      const saved=await api("leads",{...lead,date:values.followup,visits:[...(lead.visits ?? []).filter(item=>item.id!==next.id),next]});
-      if(account!==owner) return;
-      replaceRecord("leads",saved);
-      if($("featureForm")===form) showVisits(saved);
-    });
-  }
-
-  function renderVisits() {
-    const visits=leads.flatMap(lead=>(lead.visits ?? []).filter(visit=>visit.status==="Scheduled").map(visit=>({lead,visit})))
-      .sort((a,b)=>(a.visit.date+a.visit.time).localeCompare(b.visit.date+b.visit.time));
-    $("upcomingVisits").innerHTML=visits.length ? visits.slice(0,8).map(({lead,visit})=>
-      '<button data-visit-lead="' + esc(lead.id) + '"><span>' + esc(lead.name + " · " + visit.place) + '</span><span>' +
-      esc(dateText(visit.date) + " · " + visit.time + " IST") + '</span></button>').join("") :
-      '<p class="muted">No scheduled site visits.</p>';
-  }
-
-  function renderPreLeased() {
-    const rows=inventoryRows().filter(({project,unit})=>!project.listingMode && yieldRate(unit)).sort((a,b)=>Number(b.unit.rent)/Number(b.unit.price)-Number(a.unit.rent)/Number(a.unit.price));
-    $("preLeasedRows").innerHTML=rows.length ? rows.map(({project,unit})=>
-      '<article><h3>' + esc(projectName(project)) + '</h3><p>' + esc(unitLabel(unit)) + '</p><p><strong>' +
-      yieldRate(unit) + ' gross yield</strong></p><p>' + esc(price(unit.price) + " asking · " + price(unit.rent) + "/month") +
-      '</p><p class="muted">Lease expiry ' + dateText(unit.leaseExpiry) + ' · Lock-in ends ' + dateText(unit.lockIn) + '</p>' +
-      '<button data-inventory="' + esc(project.id) + '">Open inventory</button></article>').join("") :
-      '<p class="empty">Add an asking price and monthly rent to an inventory unit to see it here.</p>';
-  }
-
-  function parseCsv(text) {
-    const rows=[];
-    let row=[], value="", quoted=false;
-    text=text.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n");
-    for(let i=0;i<text.length;i++) {
-      const ch=text[i];
-      if(quoted && ch==='"' && text[i+1]==='"') { value+='"'; i++; }
-      else if(ch==='"' && (quoted || !value)) quoted=!quoted;
-      else if(!quoted && (ch==="," || ch==="\n")) {
-        row.push(value.trim());
-        value="";
-        if(ch==="\n") { if(row.some(Boolean)) rows.push(row); row=[]; }
-      } else value+=ch;
-    }
-    if(quoted) throw new Error("Check the CSV for an unclosed quoted field.");
-    row.push(value.trim());
-    if(row.some(Boolean)) rows.push(row);
-    return rows;
-  }
-
-  const cleanPhone = value => String(value ?? "").replace(/[\s()-]/g,"").replace(/^\+?91(?=[6-9]\d{9}$)/,"");
-  const csvColumns={
-    leads:["name","mobile","requirement","budget","area","type","source","date","status","broker","notes"],
-    builders:["name","company","salesTeam","phone","location","type","size","unit"]
-  };
-  const headerKey=value=>value.toLowerCase().replace(/[^a-z0-9]/g,"");
-
-  function csvImportDialog() {
-    dialog("Import CSV",'<form id="csvForm"><div class="formgrid"><label>Import into<select name="kind"><option value="leads">Leads</option><option value="builders">Builder projects</option></select></label>' +
-      '<label>CSV file<input name="file" type="file" accept=".csv,text/csv" required></label></div>' +
-      '<p class="muted">Export CSV from Numbers or Excel. Use the template headers. Existing rows with the same lead mobile or project name, company and location are skipped.</p>' +
-      '<div class="row linkbar"><button type="submit" class="primary">Import CSV</button><button type="button" id="csvTemplate">Download CSV template</button></div><p id="csvResult" class="notice" role="status"></p></form>');
-    const form=$("csvForm");
-    $("csvTemplate").onclick=()=>{
-      const kind=form.elements.kind.value;
-      downloadBlob(new Blob([csvColumns[kind].join(",")+"\r\n"],{type:"text/csv"}),"skyshree-"+kind+".csv");
-    };
-    form.onsubmit=async event=>{
-      event.preventDefault();
-      const owner=account, kind=form.elements.kind.value, file=form.elements.file.files[0];
-      const button=form.querySelector('[type="submit"]');
-      button.disabled=true;
-      $("modalError").textContent="";
-      $("csvResult").textContent="Importing…";
-      let added=0, skipped=0, invalid=0, failed=0;
-      try {
-        if(!file || file.size>5*1024*1024) throw new Error("Choose a CSV file up to 5 MB.");
-        const [header,...rows]=parseCsv(await file.text());
-        const headers=header?.map(headerKey) ?? [];
-        if(!rows.length || !headers.includes("name") || (kind==="leads" && !headers.includes("mobile"))) {
-          throw new Error("The CSV needs data rows and the template headers.");
-        }
-        const key=record=>kind==="leads" ? cleanPhone(record.mobile) :
-          [record.name,record.company,record.location].map(normalize).join("|");
-        const existing=await api(kind);
-        const seen=new Set(existing.map(key));
-        for(const row of rows) {
-          if(account!==owner || $("csvForm")!==form || !$("modal").open) break;
-          if(row.length!==headers.length) { invalid++; continue; }
-          const data=Object.fromEntries(csvColumns[kind].map(column=>[column,row[headers.indexOf(headerKey(column))] ?? ""]));
-          if(!data.name) { invalid++; continue; }
-          if(kind==="leads") {
-            data.mobile=cleanPhone(data.mobile);
-            if(!/^(?:[6-9]\d{9}|\+[1-9]\d{7,14})$/.test(data.mobile) ||
-              (data.type && !types.includes(data.type)) || (data.source && !sources.includes(data.source)) ||
-              (data.status && !stages.includes(data.status)) || (data.date && !/^\d{4}-\d{2}-\d{2}$/.test(data.date))) { invalid++; continue; }
-            data.requirement ||= "Imported enquiry";
-            data.type ||= "Other";
-            data.source ||= "CSV import";
-            data.status ||= stages[0];
-          } else if((data.type && !propertyTypes.includes(data.type)) || (data.unit && !sizes.includes(data.unit)) ||
-            (data.size && !(Number(data.size)>0)) || (data.phone && !/^\+?\d{7,15}$/.test(data.phone.replace(/[\s()-]/g,"")))) { invalid++; continue; }
-          if(kind==="builders") data.phone=data.phone.replace(/[\s()-]/g,"");
-          const identity=key(data);
-          if(seen.has(identity)) { skipped++; continue; }
-          try { await api(kind,data); seen.add(identity); added++; }
-          catch { failed++; }
-        }
-        if(account===owner) await load();
-        if($("csvForm")===form) $("csvResult").textContent=added+" imported · "+skipped+" duplicates · "+invalid+" invalid · "+failed+" failed";
-      } catch(error) {
-        if($("csvForm")===form) { $("csvResult").textContent=""; $("modalError").textContent=error.message; }
-      } finally { button.disabled=false; }
-    };
-  }
-  $("importCsv").onclick=csvImportDialog;
-  const escapeBrandLogo = () => "data:image/webp;base64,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";
-  const listingModes=["Resale","Rental"];
-  const listingAsk=({project,unit})=>project.listingMode==="Rental"
-    ? (Number(unit.rent)>0 ? price(unit.rent)+"/month" : "Rent on request") : price(unit.price);
-  const listingUnit=project=>({id:"listing",name:project.listingMode,status:project.listingStatus || "Available",
-    bhk:project.bhk?.join(", "),superBuiltUpArea:project.size,areaUnit:project.unit,
-    price:project.asking,rent:project.monthlyRent});
-  function renderListings() {
-    const items=builders.filter(project=>project.listingMode);
-    $("listingRows").innerHTML=items.length ? items.map(project=>{
-      const unit=listingUnit(project);
-      return '<article><h3>'+esc(projectName(project))+'</h3><p>'+esc([project.listingMode,unit.status,project.location].filter(Boolean).join(" · "))+
-        '</p><p>'+esc(listingAsk({project,unit})+(project.deposit ? " · Deposit "+price(project.deposit) : ""))+
-        '</p><p>'+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p>'+projectDocumentLinks(project)+'<button data-listing="'+esc(project.id)+'">View / edit</button></article>';
-    }).join("") : '<p class="empty">No owner listings yet.</p>';
-  }
-  $("addListing").onclick=()=>builderForm({listingMode:"Resale"});
-  $("listingRows").onclick=event=>{
-    const id=event.target.closest("[data-listing]")?.dataset.listing;
-    const project=builders.find(item=>item.id===id);
-    if(project) builderForm(project);
-  };
-
-  function verificationText(unit) {
-    const stamp=unit.lastVerified;
-    if(!stamp) return "Availability not verified";
-    const old=(Date.parse(today())-Date.parse(stamp))/86400000>=30;
-    return "Verified "+dateText(stamp)+(old ? " · Recheck availability" : "");
-  }
-
-  function leadTool(lead, tool) {
-    if(tool==="reminders") return showReminders(lead);
-    if(tool==="activity") return showActivity(lead);
-    return commissionForm(lead);
-  }
-  function saveLeadTool(lead, form, fields, next) {
-    const owner=account;
-    bindFeatureForm(form,async values=>{
-      const saved=await api("leads",{...lead,...fields(values)});
-      if(account!==owner) return;
-      replaceRecord("leads",saved);
-      if($("featureForm")===form && $("modal").open) next(saved);
-    });
-  }
-  function showActivity(lead) {
-    const entries=[...(lead.activity ?? []),...(lead.visits ?? []).map(visit=>({
-      date:visit.date, kind:"Visit · "+visit.status, note:[visit.place,visit.feedback].filter(Boolean).join(" · ")
-    }))];
-    if(lead.lastContact) entries.push({date:lead.lastContact,kind:"Last contacted",note:""});
-    entries.sort((a,b)=>b.date.localeCompare(a.date));
-    dialog("Lead activity · "+lead.name,'<form id="featureForm"><div class="formgrid">'+
-      selectField("kind","Activity",["Call","WhatsApp","Email","Meeting","Note"])+
-      inputField("date","Date",today(),'type="date" required max="'+today()+'"')+
-      '<label class="wide">What happened?<textarea name="note" required maxlength="4000"></textarea></label></div>'+
-      '<div class="row"><button type="submit" class="primary">Log activity</button><button type="button" id="toolBack">Back to lead</button></div></form>'+
-      '<div class="templates">'+(entries.map(entry=>'<article><h3>'+esc(entry.kind)+' · '+esc(dateText(entry.date))+
-        '</h3><p>'+esc(entry.note)+'</p></article>').join("") || '<p class="empty">No activity logged.</p>')+'</div>');
-    $("toolBack").onclick=()=>leadForm(lead);
-    saveLeadTool(lead,$("featureForm"),values=>{
-      if(!values.note) throw new Error("Enter an activity note.");
-      return {activity:[...(lead.activity ?? []),values]};
-    },showActivity);
-  }
-
-  const outstanding = commission => Math.max(0,Number(commission?.total || 0)-Number(commission?.received || 0));
-  function commissionForm(lead) {
-    const commission=lead.commission ?? {};
-    dialog("Brokerage · "+lead.name,'<form id="featureForm"><div class="formgrid">'+
-      inputField("broker","Partner broker",commission.broker ?? lead.broker,'maxlength="120"')+
-      inputField("total","Total commission (₹)",commission.total,'type="number" min="0" step="0.01"')+
-      inputField("split","Partner broker share (₹)",commission.split,'type="number" min="0" step="0.01"')+
-      inputField("received","Received so far (₹)",commission.received,'type="number" min="0" step="0.01"')+
-      '</div><p>Pending collection · <strong>'+inr.format(outstanding(commission))+'</strong></p>'+
-      '<p>Your share · <strong>'+inr.format(Number(commission.total || 0)-Number(commission.split || 0))+'</strong></p>'+
-      '<div class="row linkbar"><button type="submit" class="primary">Save brokerage</button><button type="button" id="toolBack">Back to lead</button></div></form>');
-    $("toolBack").onclick=()=>leadForm(lead);
-    saveLeadTool(lead,$("featureForm"),values=>{
-      if(Number(values.split)>Number(values.total) || Number(values.received)>Number(values.total)) throw new Error("Received and partner share each must be within the total commission.");
-      return {commission:values};
-    },commissionForm);
-  }
-  function renderBrokerage() {
-    const records=leads.filter(lead=>Number(lead.commission?.total)>0);
-    $("brokerageRows").innerHTML=records.length ? '<p class="notice"><strong>'+inr.format(records.reduce((sum,lead)=>sum+outstanding(lead.commission),0))+
-      '</strong> pending across '+records.length+' deals</p><div class="templates">'+records.map(lead=>{
-        const c=lead.commission;
-        return '<article><h3>'+esc(lead.name)+'</h3><p>'+esc(c.broker || "No partner broker")+
-          '</p><p>Received '+inr.format(Number(c.received || 0))+' · Pending '+inr.format(outstanding(c))+
-          '</p><button data-commission="'+esc(lead.id)+'">View brokerage</button></article>';
-      }).join("")+'</div>' : '<p class="empty">Open any lead and choose Brokerage to track a deal.</p>';
-  }
-
-  function leadEvents(lead) {
-    return [
-      ...(live(lead) && lead.date ? [{key:"followup",title:"Follow up with "+lead.name,date:lead.date,time:"09:00",place:""}] : []),
-      ...(lead.visits ?? []).filter(visit=>visit.status==="Scheduled").map(visit=>({
-        key:visit.id,title:"Site visit with "+lead.name,date:visit.date,time:visit.time,place:visit.place
-      }))
-    ];
-  }
-  function calendarFile(lead,event) {
-    const escapeIcs=value=>String(value ?? "").replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/([,;])/g,"\\$1");
-    const compact=date=>date.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
-    const start=new Date(event.date+"T"+event.time+":00+05:30");
-    const end=new Date(start.getTime()+(event.key==="followup" ? 15 : 60)*60000);
-    return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SkyShree Realty//Reminders//EN","BEGIN:VEVENT",
-      "UID:"+escapeIcs(lead.id+"-"+event.key)+"@skyshree-realty","DTSTAMP:"+compact(new Date()),
-      "DTSTART:"+compact(start),"DTEND:"+compact(end),"SUMMARY:"+escapeIcs(event.title),
-      "LOCATION:"+escapeIcs(event.place),"BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+escapeIcs(event.title),
-      "TRIGGER:-PT30M","END:VALARM","END:VEVENT","END:VCALENDAR",""].join("\r\n");
-  }
-  function showReminders(lead) {
-    const events=leadEvents(lead);
-    dialog("Reminders · "+lead.name,'<p class="muted">Add a reminder to your calendar for a notification 30 minutes before. Follow-up reminders use 9:00 AM IST.</p>'+
-      '<div id="reminderEvents" class="templates">'+(events.map((event,index)=>
-        '<article><h3>'+esc(event.title)+'</h3><p>'+esc(dateText(event.date)+" · "+event.time+" IST")+
-        '</p><button data-event="'+index+'">Add to calendar</button></article>').join("") ||
-        '<p class="empty">Set a follow-up date or schedule a site visit first.</p>')+
-      '</div><button id="toolBack" class="linkbar">Back to lead</button>');
-    $("toolBack").onclick=()=>leadForm(lead);
-    $("reminderEvents").onclick=event=>{
-      const button=event.target.closest("[data-event]");
-      if(button) downloadBlob(new Blob([calendarFile(lead,events[Number(button.dataset.event)])],{type:"text/calendar"}),"skyshree-reminder.ics");
-    };
-  }
-  function renderReminders() {
-    const rows=leads.flatMap(lead=>leadEvents(lead).filter(event=>event.date<=today()).map(event=>({lead,event})))
-      .sort((a,b)=>(a.event.date+a.event.time).localeCompare(b.event.date+b.event.time));
-    $("reminderRows").innerHTML=rows.length ? rows.map(({lead,event})=>
-      '<button data-reminder="'+esc(lead.id)+'"><span>'+esc(event.title)+'</span><span>'+
-      esc((event.date<today() ? "Overdue · " : "Today · ")+dateText(event.date)+" · "+event.time)+'</span></button>').join("") :
-      '<p class="muted">No follow-up or visit reminders due.</p>';
-  }
-
-  async function printShortlist(lead,rows,includeContacts,button) {
-    const printWindow=window.open("","_blank");
-    if(!printWindow) { $("modalError").textContent="Allow pop-ups to open the printable property sheet."; return; }
-    printWindow.opener=null;
-    printWindow.document.body.textContent="Preparing property sheet…";
-    const owner=account;
-    button.disabled=true;
-    try {
-      const photoUrls=new Map();
-      const projects=[...new Map(rows.map(({project})=>[project.id,project])).values()];
-      await Promise.all(projects.map(async project=>{
-        const photo=project.photos?.[0];
-        if(!photo) return;
-        try {
-          const {data,error}=await cloud.storage.from(projectBucket).download(photo.path);
-          if(error || !/^image\/(jpeg|png|webp|gif|avif)$/.test(data?.type ?? "")) return;
-          photoUrls.set(project.id,await new Promise((resolve,reject)=>{
-            const reader=new FileReader();
-            reader.onload=()=>resolve(reader.result);
-            reader.onerror=reject;
-            reader.readAsDataURL(data);
-          }));
-        } catch { /* The rest of the property sheet is still available. */ }
-      }));
-      if(account!==owner || printWindow.closed) { printWindow.close(); return; }
-      const cards=rows.map(({project,unit})=>{
-        const photo=photoUrls.get(project.id);
-        return '<article>'+(photo ? '<img class="property" src="'+esc(photo)+'" alt="Project photo">' : '')+
-          '<h2>'+esc(projectName(project))+'</h2><p>'+esc(unitLabel(unit))+'</p><p>'+esc(project.location || "")+
-          '</p><p><strong>'+esc(listingAsk({project,unit}))+'</strong></p>'+
-          (project.deposit ? '<p>Deposit '+esc(price(project.deposit))+'</p>' : '')+
-          (project.location ? '<p><a href="'+esc(mapLink([project.name,project.location,"Ahmedabad"].filter(Boolean).join(", ")))+'">Open Google Maps</a></p>' : '')+
-          (includeContacts && (project.salesTeam || project.phone) ? '<p>Contact · '+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p>' : '')+
-          '</article>';
-      }).join("");
-      const missingPhotos=projects.some(project=>project.photos?.length && !photoUrls.has(project.id));
-      const output=printWindow.document;
-      output.open();
-      output.write('<!doctype html><html lang="en"><meta charset="utf-8"><title>SkyShree Realty · Property shortlist</title>'+
-        '<style>@page{size:A4;margin:15mm}body{font:15px system-ui;color:#142a23;margin:24px auto;max-width:760px;padding:0 12px}header{display:flex;align-items:center;gap:16px;border-bottom:2px solid #1b5e44;padding:0 0 12px}header img{width:92px;height:65px;object-fit:contain}h1,h2,p{margin:0 0 7px}article{border:1px solid #dbe4dc;border-radius:12px;padding:15px;margin:12px 0;break-inside:avoid}.property{max-width:100%;height:140px;object-fit:contain}button{margin:12px 0;padding:10px}a{color:#1b5e44}@media print{button,.print-note{display:none}body{margin:0;padding:0}}</style>'+
-        '<header><img src="'+escapeBrandLogo()+'" alt="SkyShree Realty logo"><div><h1>SkyShree Realty</h1><p>Your dream property, our priority</p></div></header>'+
-        '<p>Property shortlist for '+esc(lead.name)+'</p><button id="printPage">Print / Save as PDF</button>'+
-        (missingPhotos ? '<p class="print-note">Some project photos could not be loaded.</p>' : '')+cards+'</html>');
-      output.close();
-      output.getElementById("printPage").onclick=()=>printWindow.print();
-    } catch(error) {
-      printWindow.document.body.textContent=error.message;
-    } finally { button.disabled=false; }
   }
   window.addEventListener("pageshow",load);
   document.addEventListener("visibilitychange",()=>{if(!document.hidden && !$("modal").open) load();});
