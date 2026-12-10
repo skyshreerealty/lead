@@ -676,6 +676,79 @@ window.skyshreeSync = {
   const sizes = ["sq.ft", "sq.yard", "sq.m", "acre", "hectare", "bigha", "gunta"];
   const configurations = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK", "6+ BHK"];
   const projectBucket = "skyshree-project-files";
+  const bytesPerMB = 1024 * 1024;
+  const photoLimit = 20 * bytesPerMB;
+  const pdfLimit = 300 * bytesPerMB;
+  const pdfPartSize = 6 * bytesPerMB;
+
+  const pdfPartPath = (path, index) => path + "/part-" + index;
+
+  async function uploadProjectFile(file, path, contentType, owner, attemptedPaths, onProgress) {
+    const bucket = cloud.storage.from(projectBucket);
+    const savePart = async (objectPath, data) => {
+      if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
+      attemptedPaths.push(objectPath);
+      const {error} = await bucket.upload(objectPath, data, {contentType});
+      if(error) throw error;
+      return data.size;
+    };
+
+    if(contentType !== "application/pdf" || file.size <= photoLimit) {
+      onProgress(0);
+      await savePart(path, file);
+      return {name:file.name, path};
+    }
+
+    // Keep large brochures in the existing private bucket as ordered PDF byte ranges.
+    const partCount = Math.ceil(file.size / pdfPartSize);
+    let uploadedBytes = 0;
+    onProgress(uploadedBytes);
+    for(let index = 0; index < partCount; index++) {
+      const offset = index * pdfPartSize;
+      uploadedBytes += await savePart(pdfPartPath(path, index), file.slice(offset, offset + pdfPartSize, contentType));
+      onProgress(uploadedBytes);
+    }
+    return {name:file.name, path, partCount, size:file.size};
+  }
+
+  async function downloadProjectFile(file, button) {
+    const owner = account;
+    const bucket = cloud.storage.from(projectBucket);
+    const downloadPart = async path => {
+      if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
+      const {data,error} = await bucket.download(path);
+      if(error) throw error;
+      return data;
+    };
+
+    const label = button.textContent;
+    button.disabled = true;
+    $("modalError").textContent = "";
+    try {
+      let blob;
+      if(file.partCount === undefined) {
+        blob = await downloadPart(file.path);
+      } else {
+        if(!Number.isInteger(file.partCount) || file.partCount < 1 || file.partCount > Math.ceil(pdfLimit / pdfPartSize)) {
+          throw new Error("This PDF's download information is invalid.");
+        }
+        const parts = [];
+        for(let index = 0; index < file.partCount; index++) {
+          if(!button.isConnected || !$("modal").open) return;
+          button.textContent = "Downloading PDF… " + Math.floor(100 * index / file.partCount) + "%";
+          parts.push(await downloadPart(pdfPartPath(file.path, index)));
+        }
+        blob = new Blob(parts, {type:"application/pdf"});
+        if(blob.size !== file.size) throw new Error("The PDF download is incomplete. Try again.");
+      }
+      if(button.isConnected && $("modal").open && account === owner) downloadBlob(blob, file.name);
+    } catch(error) {
+      if(button.isConnected && $("modal").open) $("modalError").textContent = error.message;
+    } finally {
+      button.textContent = label;
+      button.disabled = false;
+    }
+  }
 
   function configurationSizeText(project, configuration) {
     const measurement=project.configurationSizes?.[configuration];
@@ -793,19 +866,9 @@ window.skyshreeSync = {
     $("editBuilderFromView").onclick=()=>builderForm(project);
     const list=$("builderViewFiles");
     if(!list) return;
-    list.onclick=async event=>{
+    list.onclick=event=>{
       const button=event.target.closest("[data-view-file]");
-      if(!button) return;
-      button.disabled=true;
-      $("modalError").textContent="";
-      try {
-        const file=files[Number(button.dataset.viewFile)];
-        const {data,error}=await cloud.storage.from(projectBucket).download(file.path);
-        if(error) throw error;
-        if($("builderViewFiles")===list && $("modal").open) downloadBlob(data,file.name);
-      } catch(error) {
-        if($("builderViewFiles")===list && $("modal").open) $("modalError").textContent=error.message;
-      } finally { button.disabled=false; }
+      if(button) downloadProjectFile(files[Number(button.dataset.viewFile)], button);
     };
   }
 
@@ -878,10 +941,11 @@ window.skyshreeSync = {
       '</fieldset><div class="formgrid"><label class="wide">Project notes<textarea name="projectNotes" maxlength="12000">'+esc(project.projectNotes)+'</textarea></label>' +
       '<label>Brochure PDFs<input name="brochures" type="file" accept="application/pdf,.pdf" multiple></label>' +
       '<label>Building photos<input name="photos" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" multiple></label></div>' +
-      '<p class="muted">Up to 20 MB per file. You can select multiple PDFs and photos. New files are added to this project.</p>' +
+      '<p class="muted">Up to 300 MB per PDF and 20 MB per photo. You can select multiple files.</p>' +
       (attachments.length ? '<p>Saved files</p><div class="row">' + attachments.map((file, index) =>
         '<button type="button" data-attachment="' + index + '">' + esc(file.name) + '</button>').join("") + '</div>' : '') +
-      '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div></form>');
+      '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div>' +
+      '<p id="builderUploadStatus" class="muted" role="status"></p></form>');
     const form = $("builderEditor");
     const contactChoice=$("builderContactPicker");
     if(contactChoice) {
@@ -949,28 +1013,15 @@ window.skyshreeSync = {
     };
     refreshPropertyType();
     form.querySelectorAll("[data-attachment]").forEach(button => {
-      button.onclick = async () => {
-        button.disabled = true;
-        $("modalError").textContent = "";
-        try {
-          const file = attachments[Number(button.dataset.attachment)];
-          const {data, error} = await cloud.storage.from(projectBucket).download(file.path);
-          if(error) throw error;
-          const url = URL.createObjectURL(data);
-          const link = document.createElement("a");
-          link.href = url;
-          link.download = file.name;
-          link.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-        } catch(error) {
-          if($("builderEditor") === form) $("modalError").textContent = error.message;
-        } finally { button.disabled = false; }
-      };
+      button.onclick = () => downloadProjectFile(attachments[Number(button.dataset.attachment)], button);
     });
     form.onsubmit = async event => {
       event.preventDefault();
       const owner = account;
       const submit = form.querySelector('[type="submit"]');
+      if(submit.disabled) return;
+      const status = $("builderUploadStatus");
+      const saveLabel = submit.textContent;
       const values = new FormData(form);
       const id = project.id ?? crypto.randomUUID();
       const pdfs = [...form.elements.brochures.files];
@@ -1000,6 +1051,10 @@ window.skyshreeSync = {
       details.location = area.value === "__other" ? values.get("customArea").trim() : area.value;
       submit.textContent = "Saving…";
       const uploaded = [];
+      const attemptedPaths = [];
+      const modal = $("modal");
+      const close = $("close");
+      const preventClose = event => event.preventDefault();
       let savingRecord = false;
       try {
         for(const [key,kind,label] of [["driveUrl","drive","Google Drive"],["sheetUrl","sheet","Google Sheets"]]) {
@@ -1022,15 +1077,23 @@ window.skyshreeSync = {
         if(phone && !/^\+?\d{7,15}$/.test(phone)) throw new Error("Enter a valid sales contact number.");
         if(pdfs.some(file => file.type !== "application/pdf" && (file.type || !/\.pdf$/i.test(file.name)))) throw new Error("Choose PDF brochures.");
         if(images.some(file => !/^image\/(jpeg|png|webp|gif|avif)$/.test(file.type))) throw new Error("Choose JPG, PNG, WebP, GIF or AVIF photos.");
-        if(uploads.some(file => !file.size || file.size > 20 * 1024 * 1024)) throw new Error("Each attachment must be between 1 byte and 20 MB.");
+        if(pdfs.some(file => !file.size || file.size > pdfLimit)) throw new Error("Each PDF must be nonempty and at most 300 MB.");
+        if(images.some(file => !file.size || file.size > photoLimit)) throw new Error("Each photo must be nonempty and at most 20 MB.");
+        if(uploads.length) {
+          close.disabled = true;
+          modal.addEventListener("cancel", preventClose);
+        }
         for(const [index, file] of uploads.entries()) {
-          if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
           const path = owner + "/" + id + "/" + crypto.randomUUID();
-          const {error} = await cloud.storage.from(projectBucket).upload(path, file, {contentType:index < pdfs.length ? "application/pdf" : file.type});
-          if(error) throw error;
-          uploaded.push({name:file.name,path});
+          const contentType = index < pdfs.length ? "application/pdf" : file.type;
+          const attachment = await uploadProjectFile(file, path, contentType, owner, attemptedPaths, bytes => {
+            status.textContent = "Uploading file " + (index + 1) + " of " + uploads.length + " · " +
+              Math.floor(100 * bytes / file.size) + "% · Keep this page open.";
+          });
+          uploaded.push(attachment);
         }
         if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
+        if(uploads.length) status.textContent = "Saving project details…";
         savingRecord = true;
         const saved = await api("builders", {...project, ...details, phone, bhk, id, minSize, maxSize, floors,
           brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:[...photos, ...uploaded.slice(pdfs.length)]});
@@ -1039,13 +1102,18 @@ window.skyshreeSync = {
         if($("builderEditor") === form) $("modal").close();
         render();
       } catch(error) {
-        if(!savingRecord && uploaded.length && account === owner) {
-          await cloud.storage.from(projectBucket).remove(uploaded.map(file => file.path)).catch(() => {});
+        if(!savingRecord && attemptedPaths.length && account === owner) {
+          await cloud.storage.from(projectBucket).remove(attemptedPaths).catch(() => {});
         }
         if($("builderEditor") === form) $("modalError").textContent = error.message;
       } finally {
+        if(uploads.length) {
+          modal.removeEventListener("cancel", preventClose);
+          close.disabled = false;
+        }
         submit.disabled = false;
-        submit.textContent = "Save project";
+        submit.textContent = saveLabel;
+        status.textContent = "";
       }
     };
   }
