@@ -904,6 +904,16 @@ window.skyshreeSync = {
       '<label id="customBuilderArea" hidden>Area name<input name="customArea" value="' +
       esc(customLocation ? project.location : "") + '"></label></div>';
     const isListing=Boolean(project.listingMode);
+    const website=project.website ?? {};
+    const selectedPhotos=Array.isArray(website.photoPaths) ? website.photoPaths : [];
+    const websiteFields=isListing ?
+      '<fieldset><legend>Public website</legend><label><input type="checkbox" name="websitePublished"'+
+      (website.published===true ? ' checked' : '')+'> Show on website</label>'+
+      '<div id="website-publishing-options" hidden><p class="muted">The listing name, area, type, size, configuration and availability will be public.</p>'+
+      '<label><input type="checkbox" name="websitePrice"'+(website.showPrice===true ? ' checked' : '')+'> Show price or monthly rent</label>'+
+      photos.map(file=>'<label><input type="checkbox" name="websitePhoto" value="'+esc(file.path)+'"'+
+        (selectedPhotos.includes(file.path) ? ' checked' : '')+'> Show photo: '+esc(file.name)+'</label>').join("")+
+      '<label><input type="checkbox" name="websiteNewPhotos"> Also show photos selected for this save</label></div></fieldset>' : "";
     const contacts=isListing ? [] : savedBuilderContacts(builders);
     const selectedContact=contacts.findIndex(contact=>builderContactKey(contact.project)===builderContactKey(project));
     const contactPicker=contacts.length ? '<label class="wide">Saved sales contacts<select id="builderContactPicker">'+
@@ -944,9 +954,15 @@ window.skyshreeSync = {
       '<p class="muted">Up to 300 MB per PDF and 20 MB per photo. You can select multiple files.</p>' +
       (attachments.length ? '<p>Saved files</p><div class="row">' + attachments.map((file, index) =>
         '<button type="button" data-attachment="' + index + '">' + esc(file.name) + '</button>').join("") + '</div>' : '') +
-      '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div>' +
+      websiteFields + '<div class="row"><button class="primary" type="submit">' + (isListing ? "Save listing" : "Save project") + '</button></div>' +
       '<p id="builderUploadStatus" class="muted" role="status"></p></form>');
     const form = $("builderEditor");
+    if(isListing) {
+      const toggle = form.elements.websitePublished;
+      const updateWebsiteFields = () => { $("website-publishing-options").hidden = !toggle.checked; };
+      toggle.onchange = updateWebsiteFields;
+      updateWebsiteFields();
+    }
     const contactChoice=$("builderContactPicker");
     if(contactChoice) {
       contactChoice.onchange=()=>{
@@ -1057,6 +1073,9 @@ window.skyshreeSync = {
       const preventClose = event => event.preventDefault();
       let savingRecord = false;
       try {
+        if(isListing && values.has("websitePublished") && (!details.name || !details.location || !details.type)) {
+          throw new Error("Enter the property name, location and type before publishing.");
+        }
         for(const [key,kind,label] of [["driveUrl","drive","Google Drive"],["sheetUrl","sheet","Google Sheets"]]) {
           if(!details[key]) continue;
           const url=googleProjectUrl(details[key],kind);
@@ -1095,8 +1114,15 @@ window.skyshreeSync = {
         if(account !== owner) throw new Error("Your sign-in changed. Open the project again.");
         if(uploads.length) status.textContent = "Saving project details…";
         savingRecord = true;
+        const savedPhotos = [...photos, ...uploaded.slice(pdfs.length)];
+        if(isListing) details.website = {
+          published: values.has("websitePublished"),
+          showPrice: values.has("websitePrice"),
+          photoPaths: [...values.getAll("websitePhoto"),
+            ...(values.has("websiteNewPhotos") ? uploaded.slice(pdfs.length).map(file=>file.path) : [])]
+        };
         const saved = await api("builders", {...project, ...details, phone, bhk, id, minSize, maxSize, floors,
-          brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:[...photos, ...uploaded.slice(pdfs.length)]});
+          brochures:[...brochures, ...uploaded.slice(0, pdfs.length)], photos:savedPhotos});
         if(account !== owner) return;
         builders = [saved, ...builders.filter(item => item.id !== saved.id)];
         if($("builderEditor") === form) $("modal").close();
@@ -1541,7 +1567,7 @@ window.skyshreeSync = {
       const unit=listingUnit(project);
       return '<article><h3>'+esc(projectName(project))+'</h3><p>'+esc([project.listingMode,unit.status,project.location].filter(Boolean).join(" · "))+
         '</p><p>'+esc(listingAsk({project,unit})+(project.deposit ? " · Deposit "+price(project.deposit) : ""))+
-        '</p><p>'+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p>'+projectDocumentLinks(project)+'<button data-listing="'+esc(project.id)+'">View / edit</button></article>';
+        '</p><p>'+esc([project.salesTeam,project.phone].filter(Boolean).join(" · "))+'</p>'+(project.website?.published===true ? '<p class="muted">Published on website</p>' : '')+projectDocumentLinks(project)+'<button data-listing="'+esc(project.id)+'">View / edit</button></article>';
     }).join("") : '<p class="empty">No owner listings yet.</p>';
   }
   $("addListing").onclick=()=>builderForm({listingMode:"Resale"});
