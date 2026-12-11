@@ -177,7 +177,9 @@ dialog img { width: 100%; max-height: 15rem; margin-block: .75rem; border-radius
   .hero-location { margin-bottom: .85rem; }
   .hero-subtitle { margin-top: .9rem; }
   .hero-actions { margin-top: 1rem; }
+  .hero-actions .button--inverse { display: none; }
   .hero-visual img { height: clamp(9rem, 40vw, 14rem); object-position: center 48%; }
+  .search-button { padding-inline: .5rem; font-size: .94rem; }
   .section-heading { align-items: start; flex-wrap: wrap; gap: .3rem; }
   .card-media { height: 10.4rem; }
   .inquiry-grid { grid-template-columns: minmax(0, 1fr); }
@@ -190,6 +192,7 @@ dialog img { width: 100%; max-height: 15rem; margin-block: .75rem; border-radius
   .hero-actions .button { flex: 1 1 100%; }
   .search-panel label { font-size: .84rem; }
   .search-panel select, .search-button { font-size: .875rem; }
+  .search-button .icon { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
