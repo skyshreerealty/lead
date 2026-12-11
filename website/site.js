@@ -5,30 +5,7 @@ const business = {
   displayPhone: "+91 84602 05711",
 };
 
-const properties = [
-  {
-    id: "z-luxuria",
-    name: "Z Luxuria",
-    type: "Residential",
-    location: "Thaltej",
-    goals: ["Buy"],
-    note: "4 BHK",
-    description: "A 4 BHK residence for resale at Z Luxuria in Thaltej, Ahmedabad. Contact SkyShree Realty for the asking price or to arrange a site visit.",
-    amount: "Price on inquiry",
-    listing: true,
-  },
-  {
-    id: "z38",
-    name: "Z38",
-    type: "Commercial space",
-    location: "Thaltej",
-    goals: ["Buy"],
-    area: "3,000 sq. ft.",
-    note: "Fully furnished",
-    description: "A fully furnished commercial space for resale in Thaltej, Ahmedabad. Contact SkyShree Realty for the asking price or to arrange a site visit.",
-    amount: "Price on inquiry",
-    listing: true,
-  },
+const examples = [
   {
     id: "thaltej-office",
     name: "Furnished office space",
@@ -82,37 +59,108 @@ const dialogInquiry = document.querySelector("#dialog-inquiry");
 const inquiry = document.querySelector("#inquiry-form");
 let selectedProperty;
 let lastPrefilledNotes = "";
+let properties = examples;
+let loadingCatalog = false;
+const catalogSettings = {"url":"https://ppmtcnpsycvksghypqlq.supabase.co","publishableKey":"sb_publishable_nQHDXEnW_tQ9t_kxgUkU7Q_w5KjtnF5"};
+const listingPrice = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const areaNumber = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 4 });
+const safeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
+const catalogNotice = document.createElement("p");
+catalogNotice.setAttribute("role", "status");
+catalogNotice.hidden = true;
+cards.before(catalogNotice);
+const dialogImage = document.querySelector("#dialog-image");
+const photoControls = document.createElement("div");
+photoControls.className = "card-facts";
+dialogImage.after(photoControls);
 
 document.querySelector("#properties-title").textContent = "Explore properties";
-for (const type of new Set(properties.map((property) => property.type))) {
-  for (const select of [search.elements.type, inquiry.elements.category]) {
-    if (!Array.from(select.options).some((option) => option.value === type)) {
-      select.add(new Option(type));
+function addCatalogOptions() {
+  const options = [[search.elements.type, "type"], [inquiry.elements.category, "type"], [search.elements.location, "location"]];
+  for (const [select, field] of options) {
+    const values = new Set(Array.from(select.options, (option) => option.value));
+    for (const value of new Set(properties.map((property) => property[field]))) {
+      if (!values.has(value)) select.add(new Option(value));
     }
+  }
+}
+
+function catalogProperty(row, signedPhotos) {
+  const rental = row.listing_mode === "Rental";
+  const area = row.area?.match(/^([0-9.]+) (.+)$/);
+  return {
+    id: "listing-" + row.id, name: row.name, location: row.location,
+    type: row.property_type === "Commercial" ? "Commercial space" : row.property_type,
+    goals: [rental ? "Rent" : "Buy"], offer: rental ? "For rent" : "For sale",
+    area: area ? areaNumber.format(Number(area[1])) + " " + (area[2] === "sq.ft" ? "sq. ft." : area[2]) : "",
+    note: [row.details, row.availability].filter(Boolean).join(" · "),
+    amount: Number(row.price) > 0 ? listingPrice.format(Number(row.price)) + (rental ? " / month" : "") : (rental ? "Rent on inquiry" : "Price on inquiry"),
+    photos: row.photo_paths.map((path) => signedPhotos.get(path)).filter(Boolean),
+    description: "Contact SkyShree Realty to ask about this property or arrange a site visit.", listing: true,
+  };
+}
+
+async function loadPublishedListings() {
+  if (loadingCatalog) return;
+  loadingCatalog = true;
+  try {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    const client = createClient(catalogSettings.url, catalogSettings.publishableKey, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+      global: { fetch: (input, options) => fetch(input, { ...options, cache: "no-store" }) },
+    });
+    const listings = [];
+    for (let offset = 0; ; offset += 100) {
+      const { data, error } = await client.from("skyshree_public_listings")
+        .select("id,name,location,property_type,listing_mode,availability,area,details,price,photo_paths")
+        .order("updated_at", { ascending: false }).order("id").range(offset, offset + 99);
+      if (error) throw error;
+      listings.push(...data);
+      if (data.length < 100) break;
+    }
+    const paths = [...new Set(listings.flatMap((listing) => listing.photo_paths))];
+    const signedPhotos = new Map();
+    for (let offset = 0; offset < paths.length; offset += 100) {
+      const { data } = await client.storage.from("skyshree-project-files").createSignedUrls(paths.slice(offset, offset + 100), 600);
+      for (const photo of data ?? []) {
+        if (photo.signedUrl?.startsWith(catalogSettings.url + "/storage/v1/object/sign/")) signedPhotos.set(photo.path, photo.signedUrl);
+      }
+    }
+    properties = [...listings.map((listing) => catalogProperty(listing, signedPhotos)), ...examples];
+    catalogNotice.hidden = true;
+  } catch {
+    properties = examples;
+    catalogNotice.textContent = "Listings are temporarily unavailable. Contact us for current properties.";
+    catalogNotice.hidden = false;
+  } finally {
+    loadingCatalog = false;
+    addCatalogOptions();
+    renderProperties();
   }
 }
 
 function cardMarkup(property) {
   const categoryIcon = { Showroom: "shop", "Pre-leased": "chart" }[property.type] ?? "office";
-  const media = property.image
-    ? `<img src="./assets/${property.image}.webp" alt="${property.imageAlt}" width="760" height="504" loading="lazy">`
+  const photo = property.photos?.[0] || (property.image ? "./assets/" + property.image + ".webp" : "");
+  const media = photo
+    ? `<img src="${safeHtml(photo)}" alt="${safeHtml(property.imageAlt ?? "Photo of " + property.name)}" width="760" height="504" loading="lazy">`
     : `<div class="card-photo-placeholder">${svgIcon(categoryIcon)}<span>Photos on request</span></div>`;
   return `
     <article class="property-card">
       <div class="card-media">
         ${media}
-        <span class="card-label">${property.listing ? "For sale" : property.type + " · Example"}</span>
+        <span class="card-label">${safeHtml(property.offer ?? property.type + " · Example")}</span>
       </div>
       <div class="card-body">
-        <h3>${property.name}</h3>
-        <p class="card-location">${svgIcon("pin")}${property.location}, Ahmedabad</p>
+        <h3>${safeHtml(property.name)}</h3>
+        <p class="card-location">${svgIcon("pin")}${safeHtml(property.location)}, Ahmedabad</p>
         <div class="card-facts">
-          ${property.area ? `<span>${svgIcon("area")}${property.area}</span>` : ""}
-          <span>${svgIcon(categoryIcon)}${property.note}</span>
+          ${property.area ? `<span>${svgIcon("area")}${safeHtml(property.area)}</span>` : ""}
+          <span>${svgIcon(categoryIcon)}${safeHtml(property.note)}</span>
         </div>
         <div class="card-bottom">
-          <strong>${property.amount}</strong>
-          <button class="text-button" type="button" data-property="${property.id}" aria-label="View details for ${property.name}">View details</button>
+          <strong>${safeHtml(property.amount)}</strong>
+          <button class="text-button" type="button" data-property="${safeHtml(property.id)}" aria-label="View details for ${safeHtml(property.name)}">View details</button>
         </div>
       </div>
     </article>`;
@@ -135,15 +183,27 @@ function renderProperties() {
 
 function showProperty(property) {
   selectedProperty = property;
-  document.querySelector("#dialog-label").textContent = property.listing ? "For sale" : "Illustrative property";
+  document.querySelector("#dialog-label").textContent = property.offer ?? "Illustrative property";
   document.querySelector("#dialog-title").textContent = property.name;
   document.querySelector("#dialog-location").textContent = property.location + ", Ahmedabad";
   document.querySelector("#dialog-description").textContent = property.description;
-  const image = document.querySelector("#dialog-image");
-  image.hidden = !property.image;
-  if (property.image) image.src = "./assets/" + property.image + ".webp";
-  else image.removeAttribute("src");
-  image.alt = property.imageAlt ?? "";
+  const photos = property.photos ?? [];
+  const photo = photos[0] || (property.image ? "./assets/" + property.image + ".webp" : "");
+  dialogImage.hidden = !photo;
+  if (photo) dialogImage.src = photo;
+  else dialogImage.removeAttribute("src");
+  dialogImage.alt = property.imageAlt ?? "Photo of " + property.name;
+  photoControls.replaceChildren();
+  if (photos.length > 1) {
+    photos.forEach((url, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "text-button";
+      button.textContent = "Photo " + (index + 1);
+      button.addEventListener("click", () => { dialogImage.src = url; });
+      photoControls.append(button);
+    });
+  }
 
   const facts = document.querySelector("#dialog-facts");
   facts.replaceChildren();
@@ -283,4 +343,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+addCatalogOptions();
 renderProperties();
+void loadPublishedListings();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) void loadPublishedListings();
+});
