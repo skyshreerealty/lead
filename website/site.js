@@ -51,6 +51,8 @@ const svgIcon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' 
 const whatsappUrl = (message) => "https://wa.me/" + business.whatsapp + "?text=" + encodeURIComponent(message);
 const search = document.querySelector("#property-search");
 const cards = document.querySelector("#property-cards");
+const exampleCards = document.querySelector("#example-cards");
+const exampleSection = document.querySelector("#example-section");
 const empty = document.querySelector("#empty-state");
 const reset = document.querySelector("#clear-filters");
 const resultStatus = document.querySelector("#results-status");
@@ -66,6 +68,7 @@ const listingPrice = new Intl.NumberFormat("en-IN", { style: "currency", currenc
 const areaNumber = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 4 });
 const safeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
 const catalogNotice = document.createElement("p");
+catalogNotice.className = "catalog-notice";
 catalogNotice.setAttribute("role", "status");
 catalogNotice.hidden = true;
 cards.before(catalogNotice);
@@ -74,7 +77,6 @@ const photoControls = document.createElement("div");
 photoControls.className = "card-facts";
 dialogImage.after(photoControls);
 
-document.querySelector("#properties-title").textContent = "Explore properties";
 function addCatalogOptions() {
   const options = [[search.elements.type, "type"], [inquiry.elements.category, "type"], [search.elements.location, "location"]];
   for (const [select, field] of options) {
@@ -103,6 +105,7 @@ function catalogProperty(row, signedPhotos) {
 async function loadPublishedListings() {
   if (loadingCatalog) return;
   loadingCatalog = true;
+  if (!cards.childElementCount && !exampleCards.childElementCount) renderProperties();
   try {
     const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     const client = createClient(catalogSettings.url, catalogSettings.publishableKey, {
@@ -149,7 +152,7 @@ function cardMarkup(property) {
     <article class="property-card">
       <div class="card-media">
         ${media}
-        <span class="card-label">${safeHtml(property.offer ?? property.type + " · Example")}</span>
+        <span class="card-label">${safeHtml(property.offer ? property.offer + " · " + property.type : property.type)}</span>
       </div>
       <div class="card-body">
         <h3>${safeHtml(property.name)}</h3>
@@ -174,11 +177,17 @@ function renderProperties() {
     (!filters.goal || property.goals.includes(filters.goal))
   );
 
-  cards.innerHTML = matches.map(cardMarkup).join("");
-  empty.hidden = matches.length > 0;
+  const listings = matches.filter((property) => property.listing);
+  const sampleMatches = matches.filter((property) => !property.listing);
+  cards.innerHTML = listings.map(cardMarkup).join("");
+  exampleCards.innerHTML = sampleMatches.map(cardMarkup).join("");
+  exampleSection.hidden = sampleMatches.length === 0 || (loadingCatalog && !listings.length);
+  empty.hidden = listings.length > 0 || loadingCatalog || !catalogNotice.hidden;
   reset.hidden = !Object.values(filters).some(Boolean);
-  const noun = matches.length === 1 ? "property" : "properties";
-  resultStatus.textContent = matches.length + " " + noun + " found.";
+  const noun = listings.length === 1 ? "listing" : "listings";
+  const activeFilters = Object.values(filters).filter(Boolean).join(" · ");
+  resultStatus.textContent = loadingCatalog && !listings.length ? "Loading listings…"
+    : !catalogNotice.hidden ? "Published listings" : listings.length + " " + noun + (activeFilters ? " · " + activeFilters : "");
 }
 
 function showProperty(property) {
@@ -236,7 +245,7 @@ function prefillInquiry({ interest, category, location, notes }) {
 }
 
 for (const link of document.querySelectorAll("[data-whatsapp]")) {
-  link.href = whatsappUrl("Hello SkyShree Realty, I would like to ask about commercial property in Ahmedabad.");
+  link.href = whatsappUrl("Hello SkyShree Realty, I would like to ask about property in Ahmedabad.");
   link.target = "_blank";
   link.rel = "noopener";
 }
@@ -263,12 +272,14 @@ for (const link of document.querySelectorAll("[data-location]")) {
     renderProperties();
   });
 }
-cards.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-property]");
-  if (!button) return;
-  const property = properties.find((item) => item.id === button.dataset.property);
-  if (property) showProperty(property);
-});
+for (const grid of [cards, exampleCards]) {
+  grid.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-property]");
+    if (!button) return;
+    const property = properties.find((item) => item.id === button.dataset.property);
+    if (property) showProperty(property);
+  });
+}
 document.querySelector(".dialog-close").addEventListener("click", () => dialog.close());
 dialogInquiry.addEventListener("click", () => {
   const { name, type, location, goals, listing } = selectedProperty;
@@ -344,7 +355,6 @@ document.addEventListener("keydown", (event) => {
 });
 
 addCatalogOptions();
-renderProperties();
 void loadPublishedListings();
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) void loadPublishedListings();

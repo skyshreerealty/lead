@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#142b54">
-  <meta name="description" content="Explore office spaces, showrooms and pre-leased commercial property with SkyShree Realty in Ahmedabad. Share your requirement or plan a site visit.">
-  <title>SkyShree Realty | Commercial Property in Ahmedabad</title>
+  <meta name="theme-color" content="#f7f8f6">
+  <meta name="description" content="Find homes, offices, showrooms and pre-leased properties in Ahmedabad with SkyShree Realty. Browse available listings and arrange a site visit.">
+  <title>SkyShree Realty | Property in Ahmedabad</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&amp;family=Montserrat:wght@400&amp;family=Playfair+Display+SC:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;family=Montserrat:wght@400&amp;family=Playfair+Display+SC:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script src="./site.js" defer></script>
 </head>
@@ -55,10 +55,11 @@
       <div class="container hero-inner">
         <div class="hero-copy">
           <p class="hero-location"><svg class="icon"><use href="#i-pin"/></svg> Ahmedabad, Gujarat</p>
-          <h1 id="hero-title">Commercial property<br>in Ahmedabad</h1>
-          <p class="hero-subtitle">Find a space for your business or explore your next investment. Offices, showrooms and pre-leased properties across Ahmedabad.</p>
+          <h1 id="hero-title">Find your next<br> <em>property.</em></h1>
+          <p class="hero-subtitle">Explore homes, offices, showrooms and pre-leased properties in Ahmedabad. We’ll help you find the right fit and arrange a site visit.</p>
           <div class="hero-actions"><a class="button" href="#properties">Explore properties</a><a class="button button--inverse" href="#contact" data-whatsapp><svg class="icon"><use href="#i-chat"/></svg> WhatsApp us</a></div>
         </div>
+        <div class="hero-visual"><img src="./assets/hero.webp" alt="Modern glass-fronted commercial building" width="760" height="504" fetchpriority="high"></div>
       </div>
     </section>
 
@@ -70,16 +71,20 @@
         <button class="button search-button" type="submit"><svg class="icon"><use href="#i-search"/></svg> Find properties</button>
       </form>
       <div class="section-heading">
-        <div><p class="eyebrow">Property discovery</p><h2 id="properties-title">Explore commercial spaces</h2><p>Browse listings and examples, or ask us about current availability.</p></div>
+        <div><h2 id="properties-title">Explore properties</h2><p id="results-status" role="status"></p></div>
         <button class="text-button clear-filters" type="button" id="clear-filters" hidden>Clear filters</button>
       </div>
-      <p id="results-status" class="sr-only" role="status"></p>
       <div class="cards" id="property-cards"></div>
       <div class="empty-state" id="empty-state" hidden>
-        <h3>No properties match these filters</h3>
+        <h3>No listings match these filters</h3>
         <p>Share what you are looking for and ask about options in your preferred area.</p>
         <a class="button" href="#contact" id="empty-inquiry">Share your requirement</a>
       </div>
+      <section class="examples" id="example-section" aria-labelledby="example-title" hidden>
+        <h3 id="example-title">Property examples</h3>
+        <p>Ask us about similar spaces.</p>
+        <div class="cards" id="example-cards"></div>
+      </section>
     </section>
 
     <section class="investment" id="investments" aria-labelledby="invest-title">
@@ -99,7 +104,7 @@
     </section>
 
     <section class="container locations-section" id="locations" aria-labelledby="locations-title">
-      <div class="section-heading"><div><p class="eyebrow">Search by area</p><h2 id="locations-title">Explore Ahmedabad</h2><p>Start with the area that works for your team, customers or investment plans.</p></div></div>
+      <div class="section-heading"><div><h2 id="locations-title">Explore Ahmedabad</h2><p>Find properties by neighbourhood.</p></div></div>
       <div class="locations-grid">
         <a href="#properties" data-location="Thaltej"><svg class="icon"><use href="#i-pin"/></svg><strong>Thaltej</strong><span>Explore spaces</span></a>
         <a href="#properties" data-location="Sindhu Bhavan Road"><svg class="icon"><use href="#i-pin"/></svg><strong>Sindhu Bhavan Road</strong><span>Explore spaces</span></a>
@@ -111,7 +116,7 @@
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
         <div><p class="eyebrow">About SkyShree Realty</p><h2 id="about-title">Your dream property,<br>our priority.</h2></div>
-        <div><p>SkyShree Realty helps businesses and investors explore commercial real estate in Ahmedabad. Tell us how you plan to use the space, the locations you prefer and your budget. We'll help you shortlist options and plan a site visit.</p><a class="button button--outline" href="#contact">Tell us what you need</a></div>
+        <div><p>SkyShree Realty helps buyers, tenants and investors find property across Ahmedabad. Share your preferred areas and budget, and we’ll help you shortlist options and plan a visit.</p><a class="button button--outline" href="#contact">Tell us what you need</a></div>
       </div>
     </section>
 
@@ -154,18 +159,22 @@
   <line x1="2676.76" y1="3334.86" x2="3739.41" y2="3334.86" stroke="#C39333" stroke-width="20.83" stroke-linecap="round" />
   <line x1="229.46" y1="3334.86" x2="1292.12" y2="3334.86" stroke="#C39333" stroke-width="20.83" stroke-linecap="round" />
   </svg></a>
-      <p>Commercial real estate in Ahmedabad, Gujarat.</p>
+      <p>Property in Ahmedabad, Gujarat.</p>
       <nav aria-label="Footer navigation"><a href="#properties">Properties</a><a href="#about">About us</a><a href="#contact">Contact</a></nav>
     </div>
   </footer>
   <a class="floating-contact" href="#contact" data-whatsapp aria-label="WhatsApp inquiry"><svg class="icon"><use href="#i-chat"/></svg></a>
+  <div class="mobile-contact" aria-label="Contact SkyShree Realty">
+    <a class="button button--outline" href="tel:+918460205711"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
+    <a class="button button--whatsapp" href="#contact" data-whatsapp><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp</a>
+  </div>
 
   <dialog id="property-dialog" aria-labelledby="dialog-title">
     <div class="dialog-heading"><p class="eyebrow" id="dialog-label">Illustrative property</p><button class="icon-button dialog-close" type="button" aria-label="Close property details"><svg class="icon"><use href="#i-close"/></svg></button></div>
     <h2 id="dialog-title"></h2><p id="dialog-location"></p>
     <img id="dialog-image" alt="" hidden>
     <p id="dialog-description"></p><dl class="dialog-facts" id="dialog-facts"></dl>
-    <a class="button" id="dialog-inquiry" href="#contact">Ask about similar spaces</a>
+    <a class="button" id="dialog-inquiry" href="#inquiry-form">Ask about similar spaces</a>
   </dialog>
 </body>
 </html>
