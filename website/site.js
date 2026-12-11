@@ -7,6 +7,17 @@ const business = {
 
 const properties = [
   {
+    id: "z-luxuria",
+    name: "Z Luxuria",
+    type: "Residential",
+    location: "Thaltej",
+    goals: ["Buy"],
+    note: "4 BHK",
+    description: "A 4 BHK residence for resale at Z Luxuria in Thaltej, Ahmedabad. Contact SkyShree Realty for the asking price or to arrange a site visit.",
+    amount: "Price on inquiry",
+    listing: true,
+  },
+  {
     id: "z38",
     name: "Z38",
     type: "Commercial space",
@@ -70,6 +81,16 @@ const dialog = document.querySelector("#property-dialog");
 const dialogInquiry = document.querySelector("#dialog-inquiry");
 const inquiry = document.querySelector("#inquiry-form");
 let selectedProperty;
+let lastPrefilledNotes = "";
+
+document.querySelector("#properties-title").textContent = "Explore properties";
+for (const type of new Set(properties.map((property) => property.type))) {
+  for (const select of [search.elements.type, inquiry.elements.category]) {
+    if (!Array.from(select.options).some((option) => option.value === type)) {
+      select.add(new Option(type));
+    }
+  }
+}
 
 function cardMarkup(property) {
   const categoryIcon = { Showroom: "shop", "Pre-leased": "chart" }[property.type] ?? "office";
@@ -86,7 +107,7 @@ function cardMarkup(property) {
         <h3>${property.name}</h3>
         <p class="card-location">${svgIcon("pin")}${property.location}, Ahmedabad</p>
         <div class="card-facts">
-          <span>${svgIcon("area")}${property.area}</span>
+          ${property.area ? `<span>${svgIcon("area")}${property.area}</span>` : ""}
           <span>${svgIcon(categoryIcon)}${property.note}</span>
         </div>
         <div class="card-bottom">
@@ -129,6 +150,7 @@ function showProperty(property) {
   const propertyFacts = [[property.listing ? "Size" : "Example size", property.area], ["Details", property.note], ["Looking to", property.goals.join(" / ")]];
   if (property.listing) propertyFacts.push(["Price", property.amount]);
   for (const [label, value] of propertyFacts) {
+    if (!value) continue;
     const group = document.createElement("div");
     const term = document.createElement("dt");
     const detail = document.createElement("dd");
@@ -146,7 +168,11 @@ function prefillInquiry({ interest, category, location, notes }) {
   if (interest) inquiry.elements.interest.value = interest;
   if (category) inquiry.elements.category.value = category;
   if (location) inquiry.elements.location.value = location;
-  if (notes && !inquiry.elements.notes.value.trim()) inquiry.elements.notes.value = notes;
+  const noteField = inquiry.elements.notes;
+  if (notes && (!noteField.value.trim() || noteField.value === lastPrefilledNotes)) {
+    noteField.value = notes;
+    lastPrefilledNotes = notes;
+  }
 }
 
 for (const link of document.querySelectorAll("[data-whatsapp]")) {
@@ -228,7 +254,7 @@ inquiry.addEventListener("submit", (event) => {
     ["Budget", values.budget],
     ["Details", values.notes],
   ].filter(([, value]) => value.trim()).map(([label, value]) => label + ": " + value.trim());
-  const message = ["Hello SkyShree Realty, I'd like to enquire about a commercial property.", "", ...lines].join("\n");
+  const message = ["Hello SkyShree Realty, I'd like to enquire about a property.", "", ...lines].join("\n");
   const outbound = document.createElement("a");
   outbound.href = whatsappUrl(message);
   outbound.target = "_blank";
